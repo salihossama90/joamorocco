@@ -126,6 +126,16 @@
 	.abar-book, .abar-chat { transition: none; }
 }
 
+/* homepage on phones and tablets: out of sight while the video is on
+   screen, sliding up from the "Jewel Of Africa" section */
+@media (max-width: 1099px) {
+	.abar { transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s; }
+	.abar.abar--wait { transform: translateY(110%); opacity: 0; visibility: hidden; }
+}
+@media (max-width: 1099px) and (prefers-reduced-motion: reduce) {
+	.abar { transition: none; }
+}
+
 /* hidden while the site menu is open */
 .menu-is-open .abar { display: none; }
 

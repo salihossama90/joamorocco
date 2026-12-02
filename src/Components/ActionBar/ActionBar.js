@@ -39,10 +39,35 @@ export default function ActionBar() {
 		};
 	}, [open]);
 
+	// Homepage: the bar waits below the video and slides up once the white
+	// "Jewel Of Africa" section is in view (phones and tablets; see the CSS)
+	const [belowHero, setBelowHero] = useState(pathname !== "/");
+	useEffect(() => {
+		if (pathname !== "/") return setBelowHero(true);
+		let frame = 0;
+		const check = () => {
+			frame = 0;
+			const about = document.querySelector(".home-about");
+			setBelowHero(!!about && about.getBoundingClientRect().top < window.innerHeight - 120);
+		};
+		const onScroll = () => frame || (frame = requestAnimationFrame(check));
+		check();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
+		};
+	}, [pathname]);
+	useEffect(() => {
+		if (!belowHero) setOpen(false);
+	}, [belowHero]);
+
 	if (HIDE_ON.includes(pathname)) return null;
 
 	return (
-		<div className="abar" role="region" aria-label="Book or chat">
+		<div className={`abar${belowHero ? "" : " abar--wait"}`} role="region" aria-label="Book or chat">
 			{open && (
 				<div className="abar-panel" ref={panelRef} role="dialog" aria-label="Chat with us">
 					<p className="abar-panel-title">Chat with us</p>

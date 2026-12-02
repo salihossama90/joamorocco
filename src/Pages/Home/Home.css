@@ -138,10 +138,11 @@
 	padding: 0 var(--hero-pad) 150px;
 	animation: homeFade 0.6s ease both;
 }
-/* phones and tablets: also clear of the social rings, lifted above the
-   Book now bar */
-@media (max-width: 1099px) {
-	.home-hero-content { padding-bottom: 290px; }
+/* phones: also clear of the social rings, which sit just above the bottom
+   row (the Book now bar stays hidden over the video, so no room is kept
+   for it). Tablets keep the desktop spacing: the rings share the bottom row */
+@media (max-width: 779px) {
+	.home-hero-content { padding-bottom: 204px; }
 }
 @media (min-width: 769px) {
 	.home-hero { --hero-pad: 25.5px; }
@@ -795,14 +796,6 @@
 	.home-hero-video { transition: none; }
 	.home-hero-bar.is-active span { animation: none; width: 100%; }
 	.hbtn, .home-round-arrow, .home-hero-arrow, .home-trip-desc, .home-trip-price { transition: none; }
-}
-
-/* phones and tablets: everything at the photo's foot sits above the
-   Book now / chat bar (ActionBar, 58px + 15px margin + breathing room) */
-@media (max-width: 1099px) {
-	.home-hero-controls,
-	.home-hero-arrows { bottom: calc(25.5px + 86px); }
-	.home-hero-social { bottom: calc(125px + 86px); }
 }
 
 /* ══════════════════════════════════════════════
