@@ -295,6 +295,7 @@
 /* block, so the image's text baseline gap doesn't nudge it off-centre */
 .App:has(.navbar--home) .logo-container a,
 .App:has(.navbar--home) .logo-container img { display: block; }
+/* over light sections the logo needs no edge */
 .App:has(.navbar--home.on-light) .logo-container { filter: none; }
 
 /* Phone bar: 17px side padding; logo, button and menu icon centred on it */

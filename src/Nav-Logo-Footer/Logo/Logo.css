@@ -5,8 +5,9 @@
     top: 0;
     left: 0;
     z-index: 10;
-    /* the logo carries its own warm-white outline; a soft shadow lifts it off light photos */
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+    /* thin warm-white edge so the red letters stand out on dark or busy photos */
+    filter: drop-shadow(0 0 0.75px rgba(250, 246, 239, 0.85)) drop-shadow(0 0 2.5px rgba(250, 246, 239, 0.35));
+    transition: filter 0.25s ease;
 }
 
 /* On desktop, the navbar bar is ~64px tall — keep logo centred in it */
