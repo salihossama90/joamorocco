@@ -104,7 +104,8 @@ export default function PriceSummary({ data, quote, showPrice }) {
 						</div>
 						{/* 30% today, the rest 45 days before the trip (or all today) */}
 						{data.startDate && (() => {
-							const due = dueAtBooking(quote.totalCents, data.startDate);
+							const schedule = dueAtBooking(quote.totalCents, data.startDate);
+							const due = data.payInFull ? { cents: quote.totalCents, kind: "full" } : schedule;
 							return (
 								<div className="ps-lines ps-schedule">
 									<div className="ps-line">

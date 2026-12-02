@@ -8,28 +8,29 @@ import "./StripePay.css";
 // servers. On success it calls onPaid(paymentIntent); the caller then asks
 // our server to record it.
 
-// The form in the site's look: Josefin Sans, underlined-feel fields, JOA orange
+// The form in the site's look: Cairo, the palette's blue and charcoal
 const APPEARANCE = {
 	theme: "stripe",
 	variables: {
-		colorPrimary: "#ff681a",
-		colorText: "#2f2f2f",
-		colorTextSecondary: "#52575c",
+		colorPrimary: "#005ED8",
+		colorBackground: "#FAF6EF",
+		colorText: "#414143",
+		colorTextSecondary: "#6E6E70",
 		colorDanger: "#c0392b",
-		fontFamily: '"Josefin Sans", "Helvetica Neue", Helvetica, Arial, sans-serif',
+		fontFamily: '"Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif',
 		fontSizeBase: "16px",
 		borderRadius: "3px",
 		spacingUnit: "4px",
 	},
 	rules: {
-		".Label": { fontSize: "12px", fontWeight: "700", letterSpacing: "1.2px", textTransform: "uppercase", color: "#2f2f2f" },
-		".Input": { boxShadow: "none", border: "1px solid #cacccf" },
-		".Input:focus": { borderColor: "#ff681a", boxShadow: "none" },
-		".Tab": { boxShadow: "none", border: "1px solid #cacccf" },
-		".Tab--selected": { borderColor: "#000", boxShadow: "none" },
+		".Label": { fontSize: "12px", fontWeight: "700", letterSpacing: "1.2px", textTransform: "uppercase", color: "#414143" },
+		".Input": { boxShadow: "none", border: "1px solid #DCCDB0" },
+		".Input:focus": { borderColor: "#005ED8", boxShadow: "none" },
+		".Tab": { boxShadow: "none", border: "1px solid #DCCDB0" },
+		".Tab--selected": { borderColor: "#005ED8", boxShadow: "none" },
 	},
 };
-const FONTS = [{ cssSrc: "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" }];
+const FONTS = [{ cssSrc: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" }];
 
 function PayForm({ label, onPaid, onError, disabled }) {
 	const stripe = useStripe();

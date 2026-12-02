@@ -24,8 +24,16 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 	const mark = (k) => setTouched((t) => ({ ...t, [k]: true }));
 	const contactOk = c.name.trim() && EMAIL_RE.test(c.email.trim()) && c.phone.trim();
 
-	// Shown before the server confirms it (the server's numbers win)
-	const due = dueAtBooking(quote.totalCents, data.startDate);
+	// Shown before the server confirms it (the server's numbers win). Trips
+	// more than 45 days out can pay the deposit or in full; closer ones pay in full.
+	const schedule = dueAtBooking(quote.totalCents, data.startDate);
+	const canChoose = schedule.kind === "deposit";
+	const payInFull = !canChoose || data.payInFull;
+	const due = payInFull ? { cents: quote.totalCents, kind: "full" } : schedule;
+	const choose = (full) => {
+		setIntent(null); // the amount changes, so a new payment is prepared
+		update({ payInFull: full });
+	};
 	const dueDate = prettyDate(balanceDueDate(data.startDate));
 	const specialRequests = (
 		(data.luxury ? "[LUXURY UPGRADE REQUESTED] " : "") + (data.specialRequests || "")
@@ -38,6 +46,7 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 		try {
 			const res = await api.post("/api/payment-intent", {
 				purpose: "booking",
+				payInFull,
 				tour: data.tour,
 				startDate: data.startDate,
 				adults: data.adults,
@@ -84,7 +93,11 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 		<div className="step">
 			<header className="step-head">
 				<h1>Contact & payment</h1>
-				<p>Secure your dates with a 30% deposit. The rest is due 45 days before your trip.</p>
+				<p>
+					{canChoose
+						? `Secure your dates with a 30% deposit (the rest is due by ${dueDate}), or pay in full today.`
+						: "Your trip starts within 45 days, so it's paid in full today."}
+				</p>
 			</header>
 
 			<div className="pay-grid">
@@ -137,6 +150,20 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 
 				<section className="pay-block">
 					<h3>Payment</h3>
+					{canChoose && (
+						<div className="pay-choice" role="radiogroup" aria-label="How much to pay today">
+							<label className={`pay-option${!payInFull ? " is-on" : ""}`}>
+								<input type="radio" name="pay-amount" checked={!payInFull} onChange={() => choose(false)} />
+								<span className="pay-option-title">30% deposit</span>
+								<span className="pay-option-amount">{centsToUSD(schedule.cents)}</span>
+							</label>
+							<label className={`pay-option${payInFull ? " is-on" : ""}`}>
+								<input type="radio" name="pay-amount" checked={payInFull} onChange={() => choose(true)} />
+								<span className="pay-option-title">Pay in full</span>
+								<span className="pay-option-amount">{centsToUSD(quote.totalCents)}</span>
+							</label>
+						</div>
+					)}
 					<div className="pay-due">
 						<div className="pay-due-row">
 							<span>{due.kind === "full" ? "Due today (in full)" : "Due today (30% deposit)"}</span>
@@ -147,6 +174,8 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 								<span>Balance, due by {dueDate}</span>
 								<span>{centsToUSD(quote.totalCents - due.cents)}</span>
 							</div>
+						) : canChoose ? (
+							<p className="pay-due-note">Nothing more to pay before your trip.</p>
 						) : (
 							<p className="pay-due-note">Your trip starts within 45 days, so it's paid in full today.</p>
 						)}

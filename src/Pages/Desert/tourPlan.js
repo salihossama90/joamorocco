@@ -64,11 +64,12 @@ const tourPlan = [
 	{
 		day: 5,
 		images: [px(28829635), px(35976808), px(998639)],
-		title: "Merzouga → Marrakech (Scenic Journey Day)",
-		description: "A long, beautiful drive from the dunes to the Red City.",
+		title: "Merzouga → Aït Benhaddou → Marrakech (Scenic Journey Day)",
+		description: "A long, beautiful drive from the dunes to the Red City, by way of the earthen ksar of a hundred films.",
 		activities: [
 			"Early departure from the Sahara",
 			"Scenic drive through desert landscapes and Atlas foothills",
+			"Stop at Aït Benhaddou, the UNESCO-listed ksar",
 			"Arrival in Marrakech",
 			"Free evening",
 			"Overnight in Marrakech",
@@ -92,8 +93,9 @@ const tourPlan = [
 		day: 7,
 		images: [px(25791913), px(32013503), px(29038454)],
 		title: "Marrakech — Cultural & Leisure Experience",
-		description: "A slower day of gardens, cooking, and a traditional hammam.",
+		description: "Drift in a hot-air balloon as the sky turns gold, then a slower day of gardens, cooking, and a traditional hammam.",
 		activities: [
+			"Hot-air balloon flight at sunrise",
 			"Visit the Majorelle Garden",
 			"Moroccan cooking class",
 			"Traditional Berber family lunch",
@@ -144,8 +146,11 @@ export const stops = [
 	{
 		place: "Marrakech",
 		days: [5, 6, 7],
-		intro: "The long, beautiful drive from the dunes to the Red City, then two full days of palaces, souks, gardens, a cooking class and a traditional hammam.",
-		map: [{ name: "Marrakech", lat: 31.63, lon: -7.99, label: "left" }],
+		intro: "The long, beautiful drive from the dunes to the Red City by way of Aït Benhaddou, then two full days of palaces, souks, a sunrise balloon flight, gardens, a cooking class and a traditional hammam.",
+		map: [
+			{ name: "Ait Ben Haddou", lat: 31.05, lon: -7.13, label: "below" },
+			{ name: "Marrakech", lat: 31.63, lon: -7.99, label: "left" },
+		],
 	},
 	{
 		place: "Casablanca",

@@ -4,12 +4,12 @@ import SocialMediaIcons from "../SocialMediaIcons/SocialMediaIcons";
 import "./Footer.css";
 
 const ABOUT =
-	"Completely private tours across Morocco, led by local guides. We take you to the places that matter, and give you the time to feel them.";
+	"Private Morocco tours, led by local guides. The best of Morocco — experienced the way it was meant to be.";
 
 const CONTACT = [
 	{ label: "joamorocco@gmail.com", href: "mailto:joamorocco@gmail.com" },
 	{ label: "+1 614-601-7897", href: "tel:+16146017897" },
-	{ label: "580 Riverview Dr, Columbus, OH, USA" },
+	// fully digital business: no street address
 ];
 
 const SOCIAL = ["Facebook", "Instagram", "TikTok", "YouTube"];
@@ -20,9 +20,8 @@ const LINKS = [
 	{ label: "Privacy Policy", to: "/privacy" },
 ];
 
-// Homepage footer shows the address first, then email and phone
-const [EMAIL, PHONE, ADDRESS] = CONTACT;
-const HOME_CONTACT = [ADDRESS, EMAIL, PHONE];
+// Homepage footer: email and phone (JOA is fully digital — no address)
+const HOME_CONTACT = CONTACT;
 
 const year = new Date().getFullYear();
 

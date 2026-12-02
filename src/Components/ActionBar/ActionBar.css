@@ -1,0 +1,140 @@
+/* ══════════════════════════════════════════════
+   Bottom action bar, always on screen: a wide orange "Book now" pill and a
+   round dark chat button, after the reference screenshot (their yellow →
+   JOA orange). Phones and tablets: across the bottom; desktop: a compact
+   pair in the bottom-right corner. Sizes by eye.
+══════════════════════════════════════════════ */
+.abar {
+	display: block;
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 9; /* above page content, below the open menu (header is 10) */
+	padding: 0 15px calc(15px + env(safe-area-inset-bottom));
+	pointer-events: none;
+	font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+/* room at the bottom of every page so the bar never hides the footer */
+@media (max-width: 1099px) {
+	.App:has(.abar) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); background: var(--joa-blue); }
+}
+.abar-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 600px;
+	margin: 0 auto;
+	pointer-events: auto;
+}
+/* the big Book now pill */
+.abar-book {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	height: 58px;
+	padding: 0 24px;
+	border-radius: 999px;
+	background: var(--joa-orange);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 1.6px;
+	text-transform: uppercase;
+	text-decoration: none;
+	box-shadow: 0 6px 24px rgba(255, 154, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.abar-book svg { margin-top: -3px; font-size: 18px; }
+.abar-book:active { transform: scale(0.98); }
+.abar-book:hover { background: var(--joa-orange-dark); }
+/* the round chat button */
+.abar-chat {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 100%;
+	background: var(--joa-blue);
+	color: #fff;
+	font-size: 22px;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.abar-chat:active { transform: scale(0.95); }
+.abar-chat.is-open { background: var(--joa-blue); }
+.abar-book:focus-visible,
+.abar-chat:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* the chat options, sliding up above the bar */
+.abar-panel {
+	max-width: 600px;
+	margin: 0 auto 12px;
+	padding: 20px;
+	border-radius: 15px;
+	background: var(--warm-white);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+	pointer-events: auto;
+	animation: abarIn 0.25s ease both;
+}
+@keyframes abarIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
+}
+.abar-panel-title {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.85px;
+	line-height: 27px;
+	text-transform: uppercase;
+	color: var(--charcoal);
+}
+.abar-panel-sub {
+	margin: 0 0 12px;
+	font-size: 14px;
+	line-height: 21px;
+	letter-spacing: 0.85px;
+	color: var(--charcoal);
+	opacity: 1;
+}
+.abar-option {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 4px 12px;
+	border-top: 1px solid var(--sand-line);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	color: var(--charcoal);
+	text-decoration: none;
+}
+.abar-option:hover { color: var(--joa-blue); }
+.abar-option-icon { width: 22px; margin-top: -3px; font-size: 20px; color: var(--joa-blue); }
+.abar-option-icon.abar-wa { color: #25d366; }
+
+@media (prefers-reduced-motion: reduce) {
+	.abar-panel { animation: none; }
+	.abar-book, .abar-chat { transition: none; }
+}
+
+/* hidden while the site menu is open */
+.menu-is-open .abar { display: none; }
+
+/* desktop: a compact pair in the bottom-right corner */
+@media (min-width: 1100px) {
+	.abar { left: auto; padding: 0 25.5px 25.5px; }
+	.abar-row { width: 340px; }
+	.abar-book, .abar-chat { height: 52px; }
+	.abar-chat { width: 52px; font-size: 20px; }
+	.abar-book { font-size: 14px; }
+	.abar-panel { width: 340px; }
+}

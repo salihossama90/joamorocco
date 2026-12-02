@@ -4,15 +4,16 @@
    converted keep their current look.
 ══════════════════════════════════════════════ */
 .ds-page {
-	--ds-sans: "Josefin Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--ds-display: "League Gothic", "Oswald", Impact, sans-serif;
+	--ds-sans: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--ds-display: "Rakkas", Georgia, serif;
+	--ds-heading: "El Messiri", Georgia, serif;
 	--ds-pad: 15px;
-	background: #fff;
+	background: var(--warm-white);
 	font-family: var(--ds-sans);
 	font-size: 17px;
 	line-height: 1.5;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 	-webkit-text-size-adjust: none;
 	text-size-adjust: none;
 }
@@ -43,9 +44,9 @@
 	height: 40px;
 	min-height: 40px;
 	padding: 10px 20px;
-	border: 1px solid #000;
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
-	background-color: #000;
+	background-color: var(--joa-blue);
 	box-shadow: none;
 	color: #fff;
 	font-size: 12px;
@@ -100,17 +101,17 @@
 .ds-page .hero-gallery-arrow.prev { left: var(--ds-pad); }
 .ds-page .hero-gallery-arrow.next { right: var(--ds-pad); }
 .ds-page .hero-gallery-footer { bottom: 25.5px; gap: 12.75px; }
-/* homepage dots: 10px, 1px white border, #cacccf / active #2f2f2f */
+/* homepage dots: 10px, 1px white border, var(--sand-line) / active #2f2f2f */
 .ds-page .hero-gallery-dots { gap: 8px; }
 .ds-page .hero-gallery-dots button {
 	width: 10px;
 	height: 10px;
 	box-sizing: border-box;
 	border: 1px solid #fff;
-	background: #cacccf;
+	background: var(--sand-line);
 }
 .ds-page .hero-gallery-dots button.active { background: #2f2f2f; }
-/* social icons: exactly the homepage footer icons (22px, #adadad, hover
+/* social icons: exactly the homepage footer icons (22px, var(--stone-gray), hover
    accent, 2rem apart, 44px tap area) */
 /* the footer's frosted bubbles */
 .ds-page .hero-social .media-icons ul { gap: 25.5px; }
@@ -142,7 +143,7 @@
 	width: 100%;
 	max-width: 1369px;
 	padding: 0 var(--ds-pad);
-	background: #fff;
+	background: var(--warm-white);
 }
 /* 60px under the video and 60px after the review dots, like the homepage
    (the reference `.section` padding) */
@@ -161,12 +162,12 @@
 	line-height: 1.28;
 	letter-spacing: 1.8px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .title-stars { gap: 4px; margin: 0 0 12.75px; }
 .ds-page .title-stars .gold-star { font-size: 16px; }
 .ds-page .gold-star.filled { background: none; color: var(--primary-color); }
-.ds-page .title-stars .gold-star.empty { color: #cacccf; }
+.ds-page .title-stars .gold-star.empty { color: var(--sand-line); }
 /* price line: the homepage card price style (italic, normal case), one
    step up to body size since it's this page's main price */
 .ds-page .information-destination-page h4 {
@@ -177,7 +178,7 @@
 	letter-spacing: 0.85px;
 	line-height: 25.5px;
 	text-transform: none;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .description p {
 	margin: 0 0 25.5px;
@@ -186,7 +187,7 @@
 	font-weight: 400;
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .description p:last-child { margin-bottom: 0; }
 
@@ -203,7 +204,7 @@
 	letter-spacing: 0.6px;
 	line-height: 19.55px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 /* supporting details: the homepage's 14px / 21px size (footer contact,
    booking panel rows), one step under the 17px description */
@@ -211,7 +212,7 @@
 	font-size: 14px;
 	line-height: 21px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 @media (min-width: 780px) {
 	.ds-page .info-item h6 { margin: 0; padding-top: 3px; }
@@ -225,7 +226,7 @@
 	letter-spacing: 1.8px;
 	line-height: 1.28;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 @media (max-width: 767px) {
 	.ds-page .content-heading { margin-top: 56px; }
@@ -252,7 +253,7 @@
 	letter-spacing: 1.5px;
 	line-height: 22.4px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 /* the title sits in a button, which browsers reset to no text-transform */
 .ds-page .day-toggle { text-transform: inherit; letter-spacing: inherit; }
@@ -262,13 +263,13 @@
 	margin-bottom: 12.75px;
 	font-size: 17px;
 	line-height: 25.5px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .day-content ul li {
 	margin-bottom: 6.375px;
 	font-size: 17px;
 	line-height: 25.5px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .day-content ul li::before { top: 5px; color: var(--primary-color); }
 .ds-page .day-toggle-all {
@@ -277,7 +278,7 @@
 	letter-spacing: 1.2px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 	text-underline-offset: 4px;
 }
 .ds-page .day-toggle-all:hover { color: var(--primary-color); }
@@ -296,7 +297,7 @@
 	font-size: 45px;
 	line-height: 45px;
 	letter-spacing: 2.25px;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .reviews-avg span,
 .ds-page .reviews-bar-row {
@@ -304,13 +305,13 @@
 	font-weight: 700;
 	letter-spacing: 0.6px;
 	text-transform: uppercase;
-	color: #52575c;
+	color: var(--charcoal);
 }
-.ds-page .rb-track { height: 3px; border-radius: 0; background: #cacccf; }
+.ds-page .rb-track { height: 3px; border-radius: 0; background: var(--sand-line); }
 .ds-page .rb-fill { border-radius: 0; background: #2f2f2f; }
 .ds-page .star { font-size: 14px; }
 .ds-page .star.filled { background: none; color: var(--primary-color); }
-.ds-page .star.empty { color: #cacccf; }
+.ds-page .star.empty { color: var(--sand-line); }
 
 /* "Share your experience": a centred homepage text section (white, heading
    and intro centred, form in the 820px column, black button) */
@@ -336,7 +337,7 @@
 	line-height: 1.28;
 	text-transform: uppercase;
 	text-align: center;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .add-review-sub {
 	margin: 0 0 25.5px;
@@ -344,13 +345,13 @@
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
 	text-align: center;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .review-success {
 	border: 1px solid var(--primary-color);
 	border-radius: 3px;
 	background: transparent;
-	color: #2f2f2f;
+	color: var(--charcoal);
 	font-size: 14px;
 	line-height: 21px;
 }
@@ -364,25 +365,25 @@
 	letter-spacing: 0.6px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .add-review-form input,
 .ds-page .add-review-form textarea {
 	height: 40px;
 	padding: 10px 12.75px;
-	border: 1px solid #cacccf;
+	border: 1px solid var(--sand-line);
 	border-radius: 3px;
-	background: #fff;
+	background: var(--warm-white);
 	font-size: 15px;
 	letter-spacing: 0.85px;
-	color: #2f2f2f;
+	color: var(--charcoal);
 	transition: border-color 0.25s ease;
 }
 .ds-page .add-review-form textarea { height: auto; min-height: 120px; }
 .ds-page .add-review-form input:focus,
 .ds-page .add-review-form textarea:focus { border-color: #2f2f2f; }
 .ds-page .star-input { height: 40px; align-items: center; }
-.ds-page .star-btn { font-size: 26px; color: #cacccf; }
+.ds-page .star-btn { font-size: 26px; color: var(--sand-line); }
 .ds-page .star-btn.active { color: var(--primary-color); }
 .ds-page .review-error { font-size: 14px; text-align: center; }
 .ds-page .review-submit-btn { align-self: center; margin-top: 0; }
@@ -422,7 +423,7 @@
 	letter-spacing: 1.5px;
 	line-height: 19.5px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .verified-badge {
 	margin-left: 6.375px;
@@ -440,19 +441,19 @@
 	font-size: 14px;
 	line-height: 21px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 /* review carousel arrows: homepage round arrows, dark-on-white version */
 .ds-page .review-arrow {
 	width: 40px;
 	height: 40px;
-	border: 1px solid #cacccf;
-	background: #fff;
-	color: #2f2f2f;
+	border: 1px solid var(--sand-line);
+	background: var(--warm-white);
+	color: var(--charcoal);
 	font-size: 22px;
 	transition: color 0.25s ease-in-out, border-color 0.25s ease-in-out;
 }
-.ds-page .review-arrow:hover:not(:disabled) { border-color: #2f2f2f; color: #2f2f2f; }
+.ds-page .review-arrow:hover:not(:disabled) { border-color: #2f2f2f; color: var(--charcoal); }
 
 /* ════════ "Book this tour" panel ════════ */
 .ds-page .book-cta-inner {
@@ -469,7 +470,7 @@
 	letter-spacing: 1.8px;
 	line-height: 1.28;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .price-tiers { margin: 0 0 12.75px; }
 .ds-page .price-tiers td {
@@ -478,16 +479,16 @@
 	font-size: 14px;
 	line-height: 21px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .price-tiers strong {
 	font-family: var(--ds-sans);
 	font-size: 18px;
 	font-weight: 700;
 	letter-spacing: 0.85px;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
-.ds-page .price-tiers td span { font-size: 12px; color: #52575c; }
+.ds-page .price-tiers td span { font-size: 12px; color: var(--charcoal); }
 .ds-page .kids-promo {
 	margin: 0 0 25.5px;
 	padding: 0;
@@ -496,7 +497,7 @@
 	font-size: 14px;
 	line-height: 21px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .kids-promo-badge {
 	padding: 4px 8px;
@@ -513,7 +514,7 @@
 	font-size: 14px;
 	line-height: 21px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .book-cta-points li::before { color: var(--primary-color); font-weight: 700; }
 .ds-page .book-cta-btn { width: 100%; }
@@ -523,7 +524,7 @@
 	letter-spacing: 0.6px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #52575c;
+	color: var(--charcoal);
 	text-underline-offset: 4px;
 }
 .ds-page .book-cta-link:hover { color: var(--primary-color); }
@@ -585,14 +586,14 @@
 	letter-spacing: 2.6px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .tour-contact-sub {
 	margin: 0 0 25.5px;
 	font-size: 17px;
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 .ds-page .tour-contact-form { display: flex; flex-direction: column; align-items: flex-start; }
 .ds-page .tour-contact-row { display: grid; gap: 0 25.5px; width: 100%; }
@@ -608,7 +609,7 @@
 	letter-spacing: 1.2px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 }
 .ds-page .tour-contact-field input,
 .ds-page .tour-contact-field textarea {
@@ -616,14 +617,14 @@
 	width: 100%;
 	box-sizing: border-box;
 	padding: 10px 12.75px;
-	border: 1px solid #cacccf;
+	border: 1px solid var(--sand-line);
 	border-radius: 3px;
-	background: #fff;
+	background: var(--warm-white);
 	font-family: var(--ds-sans);
 	font-size: 17px;
 	letter-spacing: 0.85px;
 	line-height: 18px;
-	color: #2f2f2f;
+	color: var(--charcoal);
 	transition: border-color 0.25s ease;
 }
 .ds-page .tour-contact-field input { height: 40px; }
@@ -632,10 +633,10 @@
 .ds-page .tour-contact-field textarea:focus { outline: none; border-color: #2f2f2f; }
 .ds-page .tour-contact-btn {
 	height: 40px;
-	padding: 12px 20px 10px; /* Josefin Sans sits high */
-	border: 1px solid #000;
+	padding: 10px 20px;
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
-	background: #000;
+	background: var(--joa-blue);
 	color: #fff;
 	font-family: var(--ds-sans);
 	font-size: 12px;
@@ -660,7 +661,7 @@
 	font-weight: 700;
 	letter-spacing: 2.6px;
 	line-height: 18px;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .content-container--solo .content-heading { padding-left: 2.6px; }
 
@@ -690,7 +691,7 @@
 /* Booking points: 6px orange dots instead of ticks, centred on the first line (21px tall) */
 .ds-page .content-container--solo .book-cta-points li::before {
 	content: "";
-	top: 6.5px; /* 1px up: Josefin Sans sits high */
+	top: 7.5px; /* centred on the first line */
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;

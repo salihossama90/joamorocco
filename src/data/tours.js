@@ -40,10 +40,10 @@ export const TOURS = {
     description:
       "Eleven days across the whole of Morocco — imperial cities, the High Atlas, two nights in a luxury Sahara camp, the blue lanes of Chefchaouen, and the Atlantic coast at Tangier.",
     highlights: [
-      "Hassan II Mosque & Casablanca",
+      "Chefchaouen, the Blue City",
       "Marrakech medina & Jemaa el-Fnaa",
       "Two nights in a luxury desert camp",
-      "Chefchaouen, the Blue City",
+      "Hot-air balloon at sunrise",
     ],
     video: KingdomVideo,
     heroImage: Images.KingdomHero,
@@ -66,10 +66,10 @@ export const TOURS = {
     description:
       "Eight days from Casablanca through the ancient medina of Fes, over the Middle Atlas, into the golden dunes of Erg Chebbi — then two full days in Marrakech to finish.",
     highlights: [
-      "Hassan II Mosque & Fes medina",
       "Two nights in a luxury desert camp",
+      "Aït Benhaddou",
       "Horseback riding over the dunes",
-      "Marrakech souks & cooking class",
+      "Hot-air balloon at sunrise",
     ],
     video: DesertVideo,
     heroImage: Images.DesertHero,

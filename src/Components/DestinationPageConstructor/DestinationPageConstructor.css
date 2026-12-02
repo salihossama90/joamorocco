@@ -13,14 +13,14 @@
 
 /* Kingdom of Morocco — terracotta (default, no override needed) */
 .theme-moroccan {
-    --primary-color: #ff681a;
+    --primary-color: var(--joa-blue);
 }
 
 /* Converted tour pages (the homepage design) use JOA orange, whatever
    their old theme */
 .ds-page.theme-desert {
-    --primary-color: #ff681a;
-    --secondary-background-color: #fff;
+    --primary-color: var(--joa-blue);
+    --secondary-background-color: var(--warm-white);
     --primary-text-color: #2f2f2f;
 }
 

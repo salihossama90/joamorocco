@@ -35,8 +35,9 @@ const tourPlan = [
 		day: 3,
 		images: [px(25791913), px(32013503), px(29038454)],
 		title: "Marrakech — Cultural Experience",
-		description: "A slower day of gardens, cooking, and a traditional Berber welcome.",
+		description: "Rise before dawn for a hot-air balloon over the waking countryside, then a slower day of gardens, cooking, and a traditional Berber welcome.",
 		activities: [
+			"Hot-air balloon flight at sunrise",
 			"Visit the Majorelle Garden",
 			"Moroccan cooking class",
 			"Traditional Berber family lunch",
@@ -75,11 +76,10 @@ const tourPlan = [
 	{
 		day: 6,
 		images: [px(30710164), px(9726809), px(30158465)],
-		title: "Sahara Desert Experience — Horse Riding Day",
-		description: "A full day in the dunes on horseback and by 4x4, among the nomad families.",
+		title: "Sahara Desert Experience",
+		description: "A full day in the dunes by 4x4, among the nomad families.",
 		activities: [
 			"Sunrise over the dunes",
-			"Guided horseback riding across the desert",
 			"4x4 desert exploration tour",
 			"Visit nomad families",
 			"Optional sandboarding",
@@ -168,7 +168,7 @@ export const stops = [
 	{
 		place: "Marrakech",
 		days: [2, 3],
-		intro: "The Red City: palaces, gardens and a medina that hums from morning to midnight. One day for the imperial landmarks and the souks, one slower day for gardens, a cooking class and a Berber welcome.",
+		intro: "The Red City: palaces, gardens and a medina that hums from morning to midnight. One day for the imperial landmarks and the souks, then a sunrise balloon flight and a slower day of gardens, a cooking class and a Berber welcome.",
 		map: [{ name: "Marrakech", lat: 31.63, lon: -7.99, label: "left" }],
 	},
 	{
@@ -183,7 +183,7 @@ export const stops = [
 	{
 		place: "The Sahara",
 		days: [5, 6],
-		intro: "The great dunes of Erg Chebbi at Merzouga. Two nights in a luxury desert camp, with camels at sunset, horses at sunrise and the nomad families who call the sands home.",
+		intro: "The great dunes of Erg Chebbi at Merzouga. Two nights in a luxury desert camp, with camels at sunset, sunrise over the dunes and the nomad families who call the sands home.",
 		map: [{ name: "Merzouga", lat: 31.08, lon: -4.01, label: "below" }],
 	},
 	{

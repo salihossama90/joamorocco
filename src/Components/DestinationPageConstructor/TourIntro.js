@@ -29,12 +29,12 @@ export const TourOverview = ({ tour, information, country }) => {
 	const paragraphs = Array.isArray(information.description)
 		? information.description
 		: [information.description];
-	// "a, b and c" — items after the first start lower-case mid-sentence
+	// "a, b, and c" — items after the first start lower-case mid-sentence
 	const included = (information.included || []).map((item, i) =>
 		i === 0 ? item : item.charAt(0).toLowerCase() + item.slice(1)
 	);
 	const includedText =
-		included.length > 1 ? `${included.slice(0, -1).join(", ")} and ${included.at(-1)}` : included[0];
+		included.length > 1 ? `${included.slice(0, -1).join(", ")}, and ${included.at(-1)}` : included[0];
 
 	return (
 		<section className="ti-overview" data-tone="light">

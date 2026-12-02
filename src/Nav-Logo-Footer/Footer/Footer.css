@@ -1,5 +1,5 @@
 footer {
-    background-color: #0f0b07;
+    background-color: var(--moroccan-green);
     width: 100%;
 }
 
@@ -135,9 +135,9 @@ footer {
    Homepage footer (see DESIGN.md)
 ══════════════════════════════ */
 .footer--home {
-    background: #0d0d0d;
+    background: var(--moroccan-green);
     color: rgba(255, 255, 255, 0.72);
-    font-family: "Josefin Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 /* Social icons: no bar of their own; see-through rings (43px, transparent,
    1px rgba(255,255,255,.25)) between the contact lines and the small print */
@@ -177,7 +177,7 @@ footer {
     max-width: var(--max-width-content);
     margin: 0 auto;
 }
-/* reference computed address/phone lines: 14px / 21px, 0.85px, #adadad,
+/* reference computed address/phone lines: 14px / 21px, 0.85px, var(--stone-gray),
    centred in an 800px column at every width (captured at 534px and 1011px) */
 .fh-contact {
     list-style: none;
@@ -193,11 +193,11 @@ footer {
     letter-spacing: 0.85px;
     line-height: 21px;
     text-align: center;
-    color: #adadad;
+    color: rgba(250, 246, 239, 0.85); /* warm white on green */
 }
-.fh-contact span { color: #adadad; }
+.fh-contact span { color: rgba(250, 246, 239, 0.85); /* warm white on green */ }
 .fh-contact a {
-    color: #adadad;
+    color: rgba(250, 246, 239, 0.85); /* warm white on green */
     text-decoration: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.45);
     padding-bottom: 2px;
@@ -232,7 +232,7 @@ footer {
     line-height: 16.5px;
     text-transform: uppercase;
     text-align: center;
-    color: #adadad;
+    color: rgba(250, 246, 239, 0.85); /* warm white on green */
     margin-bottom: 12.75px;
 }
 .fh-links {
@@ -246,7 +246,7 @@ footer {
 .fh-links a {
     display: block;
     padding: 6px 0.25rem; /* keeps a comfortable tap area without adding space */
-    color: #adadad;
+    color: rgba(250, 246, 239, 0.85); /* warm white on green */
     text-decoration: none;
     text-transform: uppercase;
     font-size: 12px;

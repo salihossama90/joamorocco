@@ -42,8 +42,8 @@
 	transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 .ds-page.contact-page .contact-pill input { position: absolute; opacity: 0; pointer-events: none; }
-.ds-page.contact-page .contact-pill:hover { border-color: #000; }
-.ds-page.contact-page .contact-pill:has(input:checked) { background: #000; border-color: #000; color: #fff; }
+.ds-page.contact-page .contact-pill:hover { border-color: var(--joa-blue); }
+.ds-page.contact-page .contact-pill:has(input:checked) { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; }
 .ds-page.contact-page .contact-pill:has(input:focus-visible) { outline: 2px solid var(--primary-color); outline-offset: 2px; }
 .ds-page.contact-page .contact-note {
 	margin: -12.75px 0 25.5px;
@@ -89,3 +89,19 @@
 }
 .ds-page.contact-page .contact-info .media-icons svg { width: 20px; height: 20px; }
 .ds-page.contact-page .contact-info .media-icons a:hover { color: var(--primary-color); border-color: var(--primary-color); }
+
+/* Photo title in the homepage hero's type: Rakkas 45px / 40.5px / 2.5px for
+   the title, Cairo for the small lines above and below */
+.ds-page.contact-page .ti-hero-title {
+	font-family: "Rakkas", Georgia, serif;
+	font-size: 45px;
+	line-height: 40.5px;
+	letter-spacing: 2.5px;
+}
+.ds-page.contact-page .ti-hero-country,
+.ds-page.contact-page .ti-hero-sub {
+	font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: 1.4px;
+}
+.ds-page.contact-page .ti-hero-country { font-weight: 700; }
+.ds-page.contact-page .ti-hero-sub { margin-top: 12.75px; }

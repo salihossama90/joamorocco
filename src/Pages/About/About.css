@@ -1,19 +1,41 @@
-/* About: the story under the photo hero, in the tour overview's type
-   (TourIntro.css .ti-body), closing on its last line in the display face */
-.ds-page.about-page .about-story { padding-bottom: 85.5px; }
-.ds-page.about-page .about-story .ti-col p:not(.ti-eyebrow) {
-	margin: 0 0 20px;
+/* About JOA: title, the line under it, then the story in a reading column
+   (Design.css .ds-narrow), closing on its last line in the display face */
+.ds-page.about-page .about-col { max-width: calc(760px + 2 * var(--ds-pad)); }
+.ds-page.about-page .about-title {
+	margin: 0 0 12.75px;
+	font-family: var(--ds-display);
+	font-weight: 400;
+	font-size: 45px;
+	line-height: 45px;
+	letter-spacing: 2.25px;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--charcoal);
+}
+.ds-page.about-page .about-sub {
+	margin: 0 0 38.25px;
 	font-size: 17px;
+	font-style: italic;
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	text-align: center;
+	color: var(--ds-text);
 }
-.ds-page.about-page .about-story .ti-col p.about-closing {
-	margin: 38.25px 0 0;
+.ds-page.about-page .about-p {
+	margin: 0 0 20px;
+	font-size: 17px;
+	line-height: 27px;
+	letter-spacing: 0.85px;
+	color: var(--ds-text);
+}
+.ds-page.about-page .about-closing {
+	margin: 51px 0 12.75px;
 	font-family: var(--ds-display);
 	font-size: 40px;
 	line-height: 45px;
 	letter-spacing: 2.25px;
+	text-align: center;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
+.ds-page.about-page .about-sign { font-style: italic; text-align: center; }

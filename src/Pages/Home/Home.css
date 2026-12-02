@@ -3,15 +3,16 @@
 ══════════════════════════════════════════════ */
 .home,
 .navbar--home {
-	--home-ink: #111111;
-	--home-charcoal: #1f1f1f;
-	--home-charcoal-2: #2c2c2c;
-	--home-white: #ffffff;
-	--home-body: #4a4a4a;
-	--home-muted: #8a8a8a;
+	--home-ink: var(--charcoal);
+	--home-charcoal: #2e2e30;
+	--home-charcoal-2: #3a3a3c;
+	--home-white: var(--warm-white);
+	--home-body: var(--charcoal);
+	--home-muted: var(--stone-gray);
 	--home-accent: var(--primary-color);
-	--home-display: "League Gothic", "Oswald", Impact, sans-serif;
-	--home-sans: "Josefin Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--home-display: "Rakkas", Georgia, serif;
+	--home-heading: "El Messiri", Georgia, serif;
+	--home-sans: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	--home-gutter: 1.5rem;
 	--home-section: 5rem;
 }
@@ -29,7 +30,7 @@
 	-webkit-text-size-adjust: none;
 	-moz-text-size-adjust: none;
 	text-size-adjust: none;
-	color: #52575c;
+	color: var(--charcoal);
 	font-size: 1.0625rem; /* 17px */
 	letter-spacing: 0.85px;
 	line-height: 1.5;
@@ -74,11 +75,11 @@
 	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .hbtn:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
-.hbtn--accent { background: var(--home-accent); color: #fff; }
-.hbtn--accent:hover { background: #e85a10; }
+.hbtn--accent { background: var(--joa-orange); color: #fff; }
+.hbtn--accent:hover { background: var(--joa-orange-dark); }
 .hbtn--outline-light { background: transparent; color: #fff; border-color: #fff; }
-.hbtn--outline-light:hover { background: #fff; color: var(--home-ink); }
-.hbtn--solid-dark { background: var(--home-ink); color: #fff; border-color: var(--home-ink); }
+.hbtn--outline-light:hover { background: var(--warm-white); color: var(--home-ink); }
+.hbtn--solid-dark { background: var(--joa-blue); color: #fff; border-color: var(--joa-blue); }
 .hbtn--solid-dark:hover { background: var(--home-accent); border-color: var(--home-accent); }
 .hbtn--on-image { border-color: #fff; }
 
@@ -88,7 +89,9 @@
 	min-height: 100vh;
 	min-height: 100svh;
 	display: flex;
-	align-items: center; /* reference: hero text centred vertically */
+	/* the title sits low, just above the slideshow controls, so more of the
+	   video shows above it (was centred, after the reference) */
+	align-items: flex-end;
 	overflow: hidden;
 	/* reference `.container`: 15px side padding up to 768px, 25.5px above,
 	   max-width 1369px */
@@ -105,12 +108,23 @@
 	transition: opacity 1000ms; /* reference hero slides: opacity 1000ms */
 }
 .home-hero-video.is-active { opacity: 1; }
+/* Overlay above the video (the video itself is untouched): about 55% black
+   behind the title at the foot of the photo, fading to clear above it, plus
+   a light shade at the very top so the menu stays readable. By eye. */
 .home-hero-scrim {
 	position: absolute;
 	inset: 0;
 	background:
-		linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%),
-		linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.1) 75%);
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 18%),
+		linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 42%, rgba(0, 0, 0, 0) 75%);
+}
+/* phones: the title sits higher up the (taller) photo, so the dark reaches higher */
+@media (max-width: 768px) {
+	.home-hero-scrim {
+		background:
+			linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 15%),
+			linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0) 88%);
+	}
 }
 /* reference computed hero container: flex, centred, max-width 1369px, no
    vertical padding, z-index 2 */
@@ -120,8 +134,14 @@
 	width: 100%;
 	max-width: 1369px;
 	margin: 0 auto;
-	padding: 0 var(--hero-pad);
+	/* clear of "Next" and the slide bars at the foot of the photo */
+	padding: 0 var(--hero-pad) 150px;
 	animation: homeFade 0.6s ease both;
+}
+/* phones and tablets: also clear of the social rings, lifted above the
+   Book now bar */
+@media (max-width: 1099px) {
+	.home-hero-content { padding-bottom: 290px; }
 }
 @media (min-width: 769px) {
 	.home-hero { --hero-pad: 25.5px; }
@@ -197,7 +217,7 @@
 	margin-top: -1.5px;
 }
 .home-hero-bar::before { right: 0; background: rgba(255, 255, 255, 0.35); }
-.home-hero-bar span { width: 0; background: #fff; }
+.home-hero-bar span { width: 0; background: var(--warm-white); }
 .home-hero-bar.is-active span { animation: heroFill linear forwards; }
 @keyframes heroFill { from { width: 0; } to { width: 100%; } }
 .home-hero-next:focus-visible,
@@ -341,7 +361,7 @@
 	letter-spacing: 1.8px;
 	line-height: 1.28;
 	text-transform: uppercase;
-	color: #2f2f2f;
+	color: var(--charcoal);
 	text-align: center;
 }
 .home-about-copy {
@@ -354,8 +374,8 @@
 	height: 40px;
 	min-height: 40px;
 	padding: 10px 20px;
-	background-color: #000;
-	border: 1px solid #000;
+	background-color: var(--joa-blue);
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
 	font-size: 12px;
 	font-weight: 700;
@@ -372,7 +392,7 @@
 	font-weight: 400;
 	line-height: 1.5;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 	text-align: center;
 }
 .home-about-copy p:last-child { margin-bottom: 0; }
@@ -439,7 +459,7 @@
 	letter-spacing: 1.5px;
 	text-transform: uppercase;
 	text-align: center;
-	color: #52575c;
+	color: var(--charcoal);
 }
 /* reference computed reviewer name (colour kept JOA orange; reference teal #379c8a) */
 .home-review figcaption {
@@ -479,13 +499,13 @@
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	/* reference computed dot (inactive): 10px, #cacccf, 1px white border */
+	/* reference computed dot (inactive): 10px, var(--sand-line), 1px white border */
 	width: 10px;
 	height: 10px;
 	box-sizing: border-box;
 	border: 1px solid #fff;
 	border-radius: 50%;
-	background: #cacccf;
+	background: var(--sand-line);
 	transform: translate(-50%, -50%);
 	transition: background 0.2s ease;
 }
@@ -499,7 +519,8 @@
 .home-explore {
 	--trip-gutter: 15px;
 	--trip-gap: 25.5px;
-	background: linear-gradient(180deg, #4b4b4b 0%, #363636 45%, #2a2a2a 100%);
+	/* deep charcoal (the palette has no black) */
+	background: linear-gradient(180deg, #4a4a4c 0%, #414143 45%, #2e2e30 100%);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-attachment: scroll;
@@ -774,4 +795,38 @@
 	.home-hero-video { transition: none; }
 	.home-hero-bar.is-active span { animation: none; width: 100%; }
 	.hbtn, .home-round-arrow, .home-hero-arrow, .home-trip-desc, .home-trip-price { transition: none; }
+}
+
+/* phones and tablets: everything at the photo's foot sits above the
+   Book now / chat bar (ActionBar, 58px + 15px margin + breathing room) */
+@media (max-width: 1099px) {
+	.home-hero-controls,
+	.home-hero-arrows { bottom: calc(25.5px + 86px); }
+	.home-hero-social { bottom: calc(125px + 86px); }
+}
+
+/* ══════════════════════════════════════════════
+   Homepage typography (only the homepage: its <main> carries .home--fonts;
+   the trips band on other pages keeps the site fonts). Font families only —
+   every size, line height and letter spacing stays as above.
+     display  Rakkas       hero title, section titles
+     heading  El Messiri   subtitles (500), statement (600), card titles (600)
+     body     Cairo        body, eyebrows, buttons, meta labels, prices
+══════════════════════════════════════════════ */
+.home.home--fonts {
+	--home-display: "Rakkas", Georgia, serif;
+	--home-heading: "El Messiri", Georgia, serif;
+	--home-sans: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.home.home--fonts .home-hero-title,
+.home.home--fonts .home-section-title { font-weight: 400; }
+.home.home--fonts .home-subtitle { font-family: var(--home-heading); font-weight: 500; }
+.home.home--fonts .home-statement { font-family: var(--home-heading); font-weight: 600; }
+.home.home--fonts .home-trip h3 { font-family: var(--home-heading); font-weight: 600; }
+.home.home--fonts .home-trip-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Rakkas is much wider than League Gothic: the trips title may wrap */
+.home.home--fonts .home-explore-head .home-section-title { white-space: normal; }
+/* desktop: the slide arrows (bottom right) sit above the Book now / chat pair */
+@media (min-width: 1100px) {
+	.home-hero-arrows { bottom: calc(25.5px + 52px + 25.5px); }
 }

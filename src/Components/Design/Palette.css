@@ -1,0 +1,53 @@
+/* ══════════════════════════════════════════════
+   Palette roles that cut across pages (the colours themselves are in
+   index.css). Loaded last.
+   Orange: only the booking / Free Consultation calls to action.
+   Green: Morocco accents — dividers, list "checkmark" dots, badges.
+══════════════════════════════════════════════ */
+
+/* ── Orange calls to action ── */
+.navbar--home .nav-consult,
+.abar-book,
+.tit .tit-map-btn,
+.ds-page .content-container--solo .book-cta-btn,
+.ds-page .tbk .book-cta-btn,
+.ds-page.booking-page .stripe-pay-btn,
+.ds-page.booking-page .pay-start,
+.ds-page .modal .stripe-pay-btn {
+	background-color: var(--joa-orange);
+	border-color: var(--joa-orange);
+	color: #fff;
+}
+.navbar--home .nav-consult:hover,
+.abar-book:hover,
+.tit .tit-map-btn:hover,
+.ds-page .content-container--solo .book-cta-btn:hover,
+.ds-page .tbk .book-cta-btn:hover,
+.ds-page.booking-page .stripe-pay-btn:hover:not(:disabled),
+.ds-page.booking-page .pay-start:hover:not(:disabled),
+.ds-page .modal .stripe-pay-btn:hover:not(:disabled) {
+	background-color: var(--joa-orange-dark);
+	border-color: var(--joa-orange-dark);
+	color: #fff;
+}
+/* the map button's attention pulse, in orange */
+@keyframes titPulse {
+	0% { box-shadow: 0 0 0 0 rgba(255, 154, 0, 0.6); }
+	45%, 100% { box-shadow: 0 0 0 14px rgba(255, 154, 0, 0); }
+}
+/* other buttons turn a deeper blue on hover (they used to turn orange) */
+.ds-page :is(.ds-btn, .btn-primary):hover:not(:disabled),
+.hbtn--solid-dark:hover { background-color: var(--joa-blue-dark); border-color: var(--joa-blue-dark); }
+
+/* ── Green Morocco accents ── */
+.ds-page :is(.ds-rule, .ti-rule) { border-top-color: var(--moroccan-green); }
+.tit .tit-acts li::before,
+.ds-page .tbk .book-cta-points li::before,
+.ds-page .content-container--solo .book-cta-points li::before,
+.ds-page.booking-page .tour-choice-highlights li::before,
+.ds-page.legal-page li::before { background: var(--moroccan-green); }
+.ds-page .kids-promo-badge,
+.ds-page .tbk .kids-promo-badge { color: var(--moroccan-green); }
+
+/* calendar legend swatches: warm white, not pure white */
+.ds-page .sw-soon { background: var(--warm-white); }

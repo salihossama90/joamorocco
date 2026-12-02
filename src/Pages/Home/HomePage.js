@@ -23,7 +23,7 @@ const TRIPS = [
 		place: t.city,
 		meta: `${t.days} Days · Private`,
 		description: t.tagline,
-		priceLine: `${t.priceRange} / person · Kids 50% off`,
+		priceLine: `${t.priceRange} / person · Kids 50% off · Toddlers free`,
 		image: t.heroImage,
 		route: t.route,
 		cta: "Explore & Book",
@@ -204,7 +204,7 @@ const Hero = () => {
 const About = () => (
 	<section className="home-about" data-tone="light">
 		<div className="home-col">
-			<h2 className="home-statement">About JOA</h2>
+			<h2 className="home-statement">Jewel Of Africa</h2>
 			<div className="home-about-copy">
 				<AboutCopy emphasis />
 			</div>
@@ -406,10 +406,10 @@ export default function HomePage() {
 	}, [hash]);
 
 	return (
-		<main className="home">
+		<main className="home home--fonts">
 			<Hero />
 			<About />
-			<ReviewQuotes reviews={REVIEWS} />
+			{/* reviews come back once there are real ones (REVIEWS, ReviewQuotes) */}
 			<Explore />
 		</main>
 	);

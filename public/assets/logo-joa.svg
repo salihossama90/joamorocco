@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="205 385 640 309" width="640" height="309" role="img" aria-label="JOA">
+  <!-- JOA logo: Moroccan red letters, green star (Moroccan flag colours). Transparent background. -->
+  <g fill="none" stroke="#C1272D" stroke-width="52" stroke-linecap="round" stroke-linejoin="round">
+    <!-- J -->
+    <path d="M420 447 V538 C416 580 384 612 338 629 C300 640 268 625 246 602"/>
+    <!-- O, open at the lower right -->
+    <path d="M673 540 A93 93 0 1 0 580 633"/>
+    <!-- A -->
+    <path d="M789 447 L709 632"/>
+    <path d="M744 551 H804"/>
+  </g>
+  <!-- star (an outlined pentagram, as on the flag) -->
+  <path d="M580.0 483.0 L613.5 586.1 L525.8 522.4 L634.2 522.4 L546.5 586.1 Z" fill="none" stroke="#006233" stroke-width="17" stroke-linejoin="round"/>
+</svg>

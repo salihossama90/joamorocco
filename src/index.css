@@ -1,6 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap');
-/* Homepage display + text faces (see DESIGN.md) */
-@import url('https://fonts.googleapis.com/css2?family=League+Gothic&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+/* Site faces: Rakkas (display), El Messiri (titles), Cairo (text) */
+@import url('https://fonts.googleapis.com/css2?family=Rakkas&family=El+Messiri:wght@500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* JOA palette — blue, orange and charcoal sampled from the logo; green is
+   Moroccan flag green. Blue: primary (main buttons, links, icons, heading
+   accents). Orange: booking / Free Consultation calls to action only. Green:
+   Morocco accents (badges, checkmarks, dividers) and the footer. Charcoal on
+   warm white for text; no pure white backgrounds or pure black text. */
+:root {
+  --joa-blue: #005ED8;
+  --joa-blue-dark: #004AAD;
+  --joa-orange: #FF9A00;
+  --joa-orange-dark: #E68A00;
+  --moroccan-green: #006233;
+  --charcoal: #414143;
+  --stone-gray: #6E6E70;
+  --sand: #F0E4CE;
+  --sand-line: #DCCDB0;
+  --warm-white: #FAF6EF;
+}
 
 * {
   box-sizing: border-box;

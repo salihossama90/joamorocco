@@ -38,8 +38,9 @@ export default function StepDate({ data, update, next, back }) {
 			<header className="step-head">
 				<h1>Pick your start date</h1>
 				<p>
-					Your {tour?.name} runs {tour?.days} days. Hover a date to preview the full span —
-					reserved and overlapping dates are blocked automatically.
+					Your {tour?.name} runs {tour?.days} days. Pick a start date and your whole trip fills in on
+					the calendar (on a computer, hover over a date to preview it). Reserved and overlapping dates
+					are blocked automatically.
 				</p>
 			</header>
 

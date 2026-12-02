@@ -3,27 +3,29 @@
    homepage and the tour pages (DESIGN.md). Everything is scoped under
    `.ds-page`, the class each page's root carries.
 
-   Type      display  League Gothic 40 / 45 / 2.25px capitals (place names)
+   Type      display  Rakkas 40 / 45 / 1px capitals (place names)
+             heading  El Messiri 600 (section and card titles); text: Cairo
              overline 14 / 700 / 1.6px / 27.86 capitals, orange
              label    13 / 700 / 0.85px / 19.5 capitals, orange (cards)
              heading  18 / 700 / 0.85px / 27 capitals, black (cards)
              title    18 / 700 / 2.6px / 18 capitals, black (sections)
              body     17 / 25.5 / 0.85px, #52575c
              small    12 / 700 / 1.2px / 18 capitals (form labels, buttons)
-   Surfaces  white sections; #f8f8f8 bands; white cards, 15px corners,
+   Surfaces  white sections; var(--sand) bands; white cards, 15px corners,
              2px 3px 4px rgba(0,0,0,.2) shadow
    Spacing   6.375 / 12.75 / 25.5 / 38.25 / 51 / 60 / 85.5
 ══════════════════════════════════════════════ */
 .ds-page {
-	--ds-sans: "Josefin Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--ds-display: "League Gothic", "Oswald", Impact, sans-serif;
+	--ds-sans: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--ds-display: "Rakkas", Georgia, serif;
+	--ds-heading: "El Messiri", Georgia, serif;
 	--ds-pad: 15px;
-	--ds-grey: #f8f8f8;
-	--ds-ink: #2f2f2f;
-	--ds-text: #52575c;
-	--ds-line: #cacccf;
-	--primary-color: #ff681a;
-	background: #fff;
+	--ds-grey: var(--sand);
+	--ds-ink: var(--charcoal);
+	--ds-text: var(--charcoal);
+	--ds-line: var(--sand-line);
+	--primary-color: var(--joa-blue);
+	background: var(--warm-white);
 	font-family: var(--ds-sans);
 	font-size: 17px;
 	line-height: 1.5;
@@ -41,7 +43,7 @@
 .ds-page p { opacity: 1; }
 
 /* ── Sections ── */
-.ds-page .ds-section { background: #fff; padding: 60px 0 85.5px; }
+.ds-page .ds-section { background: var(--warm-white); padding: 60px 0 85.5px; }
 .ds-page .ds-section--grey { background: var(--ds-grey); }
 /* pages that open without a photo: clear the 65px header first */
 .ds-page .ds-section--top { padding-top: calc(65px + 60px); }
@@ -59,7 +61,7 @@
 	line-height: 45px;
 	letter-spacing: 2.25px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .ds-overline {
 	margin: 0;
@@ -86,7 +88,7 @@
 	letter-spacing: 0.85px;
 	line-height: 27px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .ds-title {
 	margin: 0 0 20px;
@@ -95,7 +97,7 @@
 	letter-spacing: 2.6px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .ds-body {
 	margin: 0 0 20px;
@@ -123,7 +125,7 @@
 
 /* ── Cards ── */
 .ds-page .ds-card {
-	background: #fff;
+	background: var(--warm-white);
 	border-radius: 15px;
 	box-shadow: 2px 3px 4px 0 rgba(0, 0, 0, 0.2);
 	padding: 25.5px;
@@ -139,10 +141,10 @@
 	justify-content: center;
 	gap: 8px;
 	height: 40px;
-	padding: 12px 20px 10px; /* Josefin Sans sits high */
-	border: 1px solid #000;
+	padding: 10px 20px;
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
-	background: #000;
+	background: var(--joa-blue);
 	color: #fff;
 	font-family: var(--ds-sans);
 	font-size: 12px;
@@ -159,8 +161,8 @@
 .ds-page .ds-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .ds-page .ds-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
 .ds-page .ds-btn--block { display: flex; width: 100%; }
-.ds-page .ds-btn--ghost { background: transparent; color: #000; }
-.ds-page .ds-btn--ghost:hover:not(:disabled) { background: #000; border-color: #000; color: #fff; }
+.ds-page .ds-btn--ghost { background: transparent; color: var(--charcoal); }
+.ds-page .ds-btn--ghost:hover:not(:disabled) { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; }
 .ds-page .ds-link {
 	font-size: 12px;
 	font-weight: 700;
@@ -201,7 +203,7 @@
 	color: var(--ds-ink);
 	transition: border-color 0.25s ease;
 }
-.ds-page .ds-input::placeholder { color: #a3a6a9; }
+.ds-page .ds-input::placeholder { color: var(--stone-gray); }
 .ds-page .ds-input:focus { outline: none; border-color: var(--primary-color); }
 
 @media (prefers-reduced-motion: reduce) {

@@ -26,6 +26,7 @@ const DEFAULT_DATA = {
 	luxury: false,
 	contact: { name: "", email: "", phone: "" },
 	payment: { method: "card", cardName: "", cardNumber: "", expiry: "", cvc: "" },
+	payInFull: false, // false: 30% deposit now, balance 45 days before the trip
 };
 
 const STEPS = ["Tour", "Dates", "Guests", "Requests", "Payment", "Done"];

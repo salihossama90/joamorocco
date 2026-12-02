@@ -9,7 +9,9 @@
 .ds-page .ti-hero {
 	position: relative;
 	display: flex;
-	align-items: center;
+	/* the title sits low, above the social rings, so more of the photo shows
+	   (was centred, after the reference) */
+	align-items: flex-end;
 	justify-content: center;
 	/* reference: window height minus 135px (697px in an 832px-tall window;
 	   ~136px short of the window in the full-width screenshot) */
@@ -22,18 +24,31 @@
 	color: #fff;
 	text-align: center;
 }
+/* the homepage hero's overlay: about 55% black behind the title at the foot
+   of the photo, fading to clear above, and a light shade under the menu */
 .ds-page .ti-hero-scrim {
 	position: absolute;
 	inset: 0;
 	background:
-		linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%),
-		rgba(0, 0, 0, 0.35);
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 18%),
+		linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 42%, rgba(0, 0, 0, 0) 75%);
+}
+@media (max-width: 768px) {
+	.ds-page .ti-hero-scrim {
+		background:
+			linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 15%),
+			linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 85%);
+	}
 }
 .ds-page .ti-hero-text {
 	position: relative;
 	z-index: 1;
 	width: 100%;
-	padding: 85.5px var(--ds-pad) 0;
+	padding: 85.5px var(--ds-pad) 110px; /* clear of the social rings */
+}
+@media (max-width: 1099px) {
+	/* phones and tablets: also clear of the Book now bar */
+	.ds-page .ti-hero-text { padding-bottom: 175px; }
 }
 /* reference computed ("FRANCE & SPAIN"); same as the homepage hero eyebrow */
 .ds-page .ti-hero-country {
@@ -104,9 +119,9 @@
 }
 .ds-page .ti-hero-social .media-icons svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 .ds-page .ti-hero-social .media-icons a:hover { color: var(--primary-color); border-color: var(--primary-color); }
-/* phones: one step up, clear of the floating Book Now */
-@media (max-width: 779px) {
-	.ds-page .ti-hero-social { bottom: 85.5px; }
+/* phones and tablets: clear of the Book now / chat bar */
+@media (max-width: 1099px) {
+	.ds-page .ti-hero-social { bottom: 100px; }
 }
 @media (max-height: 600px) {
 	.ds-page .ti-hero-social { display: none; }
@@ -115,7 +130,7 @@
 /* ── Overview section: 60px under the photo, like the homepage; 60px more
    under the facts (on top of their 30.6px) before the dark tour plan ── */
 .ds-page .ti-overview {
-	background: #fff;
+	background: var(--warm-white);
 	padding: 60px 0;
 }
 
@@ -146,7 +161,7 @@
 	letter-spacing: 2.6px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 /* reference computed (body paragraph) */
 .ds-page .ti-body {
@@ -154,11 +169,11 @@
 	font-size: 17px;
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 /* reference computed: the last paragraph has no bottom margin */
 .ds-page .ti-body:last-child { margin-bottom: 0; }
-.ds-page .ti-body strong { font-weight: 700; color: #2f2f2f; }
+.ds-page .ti-body strong { font-weight: 700; color: var(--charcoal); }
 
 /* ── Short rule ── */
 .ds-page .ti-rule {
@@ -166,7 +181,7 @@
 	height: 0;
 	margin: 60px auto 38.25px;
 	border: 0;
-	border-top: 1px solid #cacccf;
+	border-top: 1px solid var(--sand-line);
 }
 
 /* ── Key facts: three centred columns ──
@@ -209,7 +224,7 @@
 	font-style: italic;
 	line-height: 25.5px;
 	letter-spacing: 0.85px;
-	color: #52575c;
+	color: var(--charcoal);
 }
 /* reference computed ("(based on 2 ppl sharing)") */
 .ds-page .ti-facts dd.ti-note { font-size: 14px; line-height: 21px; }

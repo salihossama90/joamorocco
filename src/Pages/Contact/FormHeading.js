@@ -4,15 +4,11 @@ import SocialMediaIcons from "../../Nav-Logo-Footer/SocialMediaIcons/SocialMedia
 const FormHeading = () => {
 	return (
 		<aside className="ds-card contact-info" aria-labelledby="find-us-title">
-			<p className="ds-label">Our office</p>
+			<p className="ds-label">Reach us directly</p>
 			<h2 className="ds-heading" id="find-us-title">
-				Find us
+				Contact information
 			</h2>
 			<ul className="contact-info-rows">
-				<li>
-					<span className="contact-info-label">Office</span>
-					<span>580 Riverview Dr, Columbus, OH, USA</span>
-				</li>
 				<li>
 					<span className="contact-info-label">Email</span>
 					<a href="mailto:joamorocco@gmail.com">joamorocco@gmail.com</a>

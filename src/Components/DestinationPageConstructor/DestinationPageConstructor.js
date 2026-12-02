@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import HeroSection from "./HeroSection";
 import { TourImageHero, TourOverview } from "./TourIntro";
 import { getTour } from "../../data/tours";
@@ -7,12 +6,6 @@ import ContentSection from "./Content/ContentSection";
 
 import "./DestinationPageConstructor.css";
 import "./TourDesign.css";
-
-const FloatingBookBtn = ({ tour }) => (
-	<Link className="floating-book-btn" to={`/book?tour=${tour}`} aria-label="Book this tour">
-		Book Now
-	</Link>
-);
 
 // One continuous page: photo gallery on top, then information, tour plan and
 // reviews stacked in order — no tabs.
@@ -44,7 +37,6 @@ const DestinationPage = ({ reviews, information, tourPlan, stops, gallery, theme
 			tour={tour}
 			design={design}
 		/>
-		<FloatingBookBtn tour={tour} />
 	</div>
 );
 

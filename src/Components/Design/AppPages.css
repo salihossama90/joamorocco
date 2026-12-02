@@ -20,7 +20,7 @@
 .ds-page.account-page .lookup-form,
 .ds-page.account-page .trip-card,
 .ds-page .modal {
-	background: #fff;
+	background: var(--warm-white);
 	border: 0;
 	border-radius: 15px;
 	box-shadow: 2px 3px 4px 0 rgba(0, 0, 0, 0.2);
@@ -45,7 +45,7 @@
 	line-height: 45px;
 	letter-spacing: 2.25px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page.booking-page .step-head p,
 .ds-page.booking-page .confirm-sub,
@@ -70,7 +70,7 @@
 	letter-spacing: 0.85px;
 	line-height: 27px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 
 /* ── Buttons ── */
@@ -81,8 +81,8 @@
 	gap: 8px;
 	height: 40px;
 	min-height: 40px;
-	padding: 12px 20px 10px; /* Josefin Sans sits high */
-	border: 1px solid #000;
+	padding: 10px 20px;
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
 	box-shadow: none;
 	font-family: var(--ds-sans);
@@ -94,11 +94,11 @@
 	transform: none;
 	transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
-.ds-page .btn-primary { background: #000; color: #fff; }
+.ds-page .btn-primary { background: var(--joa-blue); color: #fff; }
 .ds-page .btn-primary:hover:not(:disabled) { background: var(--primary-color); border-color: var(--primary-color); box-shadow: none; transform: none; }
 .ds-page .btn-primary:disabled { opacity: 0.3; }
-.ds-page .btn-ghost { background: transparent; color: #000; }
-.ds-page .btn-ghost:hover:not(:disabled) { background: #000; border-color: #000; color: #fff; }
+.ds-page .btn-ghost { background: transparent; color: var(--charcoal); }
+.ds-page .btn-ghost:hover:not(:disabled) { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; }
 .ds-page :is(.btn-primary, .btn-ghost):active:not(:disabled) { transform: none; }
 .ds-page :is(.btn-primary, .btn-ghost):focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
 .ds-page .link-btn,
@@ -112,12 +112,12 @@
 	color: var(--ds-text);
 }
 .ds-page .link-btn { background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.ds-page .copy-btn { padding: 6px 10px 4px; border: 1px solid var(--ds-line); border-radius: 3px; background: #fff; }
+.ds-page .copy-btn { padding: 6px 10px 4px; border: 1px solid var(--ds-line); border-radius: 3px; background: var(--warm-white); }
 .ds-page :is(.link-btn, .copy-btn):hover { color: var(--primary-color); border-color: var(--primary-color); }
 .ds-page.booking-page .step-actions { margin-top: 38.25px; padding-top: 25.5px; border-top: 1px solid var(--ds-line); }
 /* phones: Back / Continue stay pinned to the bottom of the screen, on white */
 @media (max-width: 699px) {
-	.ds-page.booking-page .step-actions { margin-top: 25.5px; padding: 12.75px 0; background: #fff; }
+	.ds-page.booking-page .step-actions { margin-top: 25.5px; padding: 12.75px 0; background: var(--warm-white); }
 }
 
 /* ── Fields: small label over an underlined field ── */
@@ -149,7 +149,7 @@
 }
 .ds-page .field input::placeholder,
 .ds-page .field textarea::placeholder,
-.ds-page .modal :is(input, textarea)::placeholder { color: #a3a6a9; }
+.ds-page .modal :is(input, textarea)::placeholder { color: var(--stone-gray); }
 .ds-page .field input:focus,
 .ds-page .field textarea:focus,
 .ds-page .modal :is(input, textarea):focus { outline: none; border-color: var(--primary-color); box-shadow: none; }
@@ -169,7 +169,7 @@
 	height: 32px;
 	padding-top: 2px;
 	border: 1px solid var(--ds-line);
-	background: #fff;
+	background: var(--warm-white);
 	box-shadow: none;
 	font-size: 12px;
 	font-weight: 700;
@@ -177,7 +177,7 @@
 	color: var(--ds-text);
 }
 .ds-page.booking-page .wiz-node.done .wiz-dot { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
-.ds-page.booking-page .wiz-node.active .wiz-dot { background: #000; border-color: #000; color: #fff; box-shadow: none; transform: none; }
+.ds-page.booking-page .wiz-node.active .wiz-dot { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; box-shadow: none; transform: none; }
 .ds-page.booking-page .wiz-label {
 	font-size: 12px;
 	font-weight: 700;
@@ -187,7 +187,7 @@
 	color: var(--ds-text);
 }
 .ds-page.booking-page .wiz-node.active .wiz-label,
-.ds-page.booking-page .wiz-node.done .wiz-label { color: #000; }
+.ds-page.booking-page .wiz-node.done .wiz-label { color: var(--charcoal); }
 
 /* ── Step 1: the two tours, as the trips' cards ── */
 .ds-page.booking-page .tour-choice {
@@ -235,14 +235,14 @@
 	color: var(--ds-text);
 }
 .ds-page.booking-page .tct-row:first-child { border-top: 1px solid var(--ds-line); }
-.ds-page.booking-page .tct-row strong { font-family: var(--ds-sans); font-size: 17px; font-weight: 700; color: #000; }
+.ds-page.booking-page .tct-row strong { font-family: var(--ds-sans); font-size: 17px; font-weight: 700; color: var(--charcoal); }
 .ds-page.booking-page .tour-choice-kids { font-size: 14px; line-height: 21px; color: var(--ds-text); background: none; padding: 0; }
 /* "Select this tour": the 40px outline button; black once chosen */
 .ds-page.booking-page .tour-choice-select {
 	margin: auto 25.5px 25.5px;
 	height: 40px;
 	padding: 12px 20px 10px;
-	border: 1px solid #000;
+	border: 1px solid var(--joa-blue);
 	border-radius: 3px;
 	background: transparent;
 	font-size: 12px;
@@ -250,11 +250,13 @@
 	letter-spacing: 1.2px;
 	line-height: 12px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
-.ds-page.booking-page .tour-choice.selected .tour-choice-select { background: #000; color: #fff; }
+.ds-page.booking-page .tour-choice.selected .tour-choice-select { background: var(--joa-blue); color: #fff; }
 .ds-page.booking-page .tour-choice-radio { border-color: currentColor; }
-.ds-page.booking-page .tour-choice-check { background: var(--primary-color); }
+/* the photo's round check: an empty ring until the tour is chosen */
+.ds-page.booking-page .tour-choice-check { background: rgba(0, 0, 0, 0.15); border: 2px solid #fff; }
+.ds-page.booking-page .tour-choice.selected .tour-choice-check { background: var(--joa-blue); border-color: #fff; }
 
 /* ── Step 2: calendar ── */
 .ds-page .cal {
@@ -272,33 +274,36 @@
 	font-weight: 700;
 	letter-spacing: 0.85px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page .cal-nav {
 	width: 36px;
 	height: 36px;
 	border: 1px solid var(--ds-line);
 	border-radius: 100%;
-	background: #fff;
-	color: #000;
+	background: var(--warm-white);
+	color: var(--charcoal);
 }
-.ds-page .cal-nav:hover:not(:disabled) { background: #000; border-color: #000; color: #fff; }
+.ds-page .cal-nav:hover:not(:disabled) { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; }
 .ds-page .cal-weekdays span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--ds-text); }
 .ds-page .cal-cell { border-radius: 3px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--ds-ink); }
 .ds-page .cal-available { background: var(--ds-grey); }
-.ds-page .cal-available:hover { background: #000; color: #fff; transform: none; }
-.ds-page .cal-too-soon { color: #c4c6c9; }
+/* the trip's days, filled in: on hover (computers) and once a date is picked.
+   Must beat the available-day colour above, or the span disappears */
+.ds-page .cal-cell.cal-in-span { background: color-mix(in srgb, var(--joa-blue) 22%, var(--warm-white)); color: var(--charcoal); }
+.ds-page .cal-available:hover { background: var(--joa-blue); color: #fff; transform: none; }
+.ds-page .cal-too-soon { color: var(--sand-line); }
 .ds-page .cal-cell.cal-selected,
 .ds-page .cal-cell.cal-selected.cal-in-span { background: var(--primary-color); color: #fff; }
 .ds-page .cal-legend li { font-size: 12px; letter-spacing: 0.85px; color: var(--ds-text); }
 .ds-page.booking-page .date-selected-card {
 	border: 1px solid var(--ds-line);
 	border-radius: 15px;
-	background: #fff;
+	background: var(--warm-white);
 	box-shadow: none;
 }
 .ds-page.booking-page .date-selected-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--ds-ink); }
-.ds-page.booking-page .date-selected-card strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; letter-spacing: 0.85px; color: #000; }
+.ds-page.booking-page .date-selected-card strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; letter-spacing: 0.85px; color: var(--charcoal); }
 .ds-page.booking-page .date-selected-days,
 .ds-page.booking-page .date-selected-empty { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
 
@@ -307,19 +312,19 @@
 .ds-page.booking-page .guest-row { padding: 20px 0; border-bottom: 1px solid var(--ds-line); }
 .ds-page.booking-page .guest-row:first-child { border-top: 1px solid var(--ds-line); }
 .ds-page.booking-page .guest-row:last-of-type { border-bottom: 1px solid var(--ds-line); }
-.ds-page.booking-page .guest-label strong { font-size: 18px; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: #000; }
+.ds-page.booking-page .guest-label strong { font-size: 18px; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: var(--charcoal); }
 .ds-page.booking-page .guest-label span { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
 .ds-page .counter-btn {
 	width: 36px;
 	height: 36px;
 	border: 1px solid var(--ds-line);
 	border-radius: 100%;
-	background: #fff;
+	background: var(--warm-white);
 	font-size: 18px;
-	color: #000;
+	color: var(--charcoal);
 }
-.ds-page .counter-btn:hover:not(:disabled) { background: #000; border-color: #000; color: #fff; transform: none; }
-.ds-page .counter-value { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: #000; }
+.ds-page .counter-btn:hover:not(:disabled) { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; transform: none; }
+.ds-page .counter-value { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
 .ds-page.booking-page .capacity-bar { height: 3px; border-radius: 0; background: var(--ds-line); }
 .ds-page.booking-page .capacity-fill { border-radius: 0; }
 .ds-page.booking-page .capacity-text { font-size: 14px; letter-spacing: 0.85px; color: var(--ds-text); }
@@ -328,11 +333,11 @@
 .ds-page.booking-page .luxury-toggle {
 	border: 1px solid var(--ds-line);
 	border-radius: 15px;
-	background: #fff;
+	background: var(--warm-white);
 	padding: 25.5px;
 }
-.ds-page.booking-page .luxury-toggle.on { border-color: var(--primary-color); background: #fff; box-shadow: inset 0 0 0 1px var(--primary-color); }
-.ds-page.booking-page .luxury-copy strong { font-size: 18px; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: #000; }
+.ds-page.booking-page .luxury-toggle.on { border-color: var(--primary-color); background: var(--warm-white); box-shadow: inset 0 0 0 1px var(--primary-color); }
+.ds-page.booking-page .luxury-copy strong { font-size: 18px; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: var(--charcoal); }
 .ds-page.booking-page .luxury-copy span { font-size: 17px; line-height: 25.5px; color: var(--ds-text); }
 .ds-page.booking-page .luxury-check { border-radius: 3px; border-color: var(--ds-line); }
 
@@ -343,7 +348,7 @@
 	padding: 9px 14px 7px;
 	border: 1px solid var(--ds-line);
 	border-radius: 3px;
-	background: #fff;
+	background: var(--warm-white);
 	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 1.2px;
@@ -351,8 +356,8 @@
 	text-transform: uppercase;
 	color: var(--ds-ink);
 }
-.ds-page.booking-page .method-tab:hover { border-color: #000; }
-.ds-page.booking-page .method-tab.active { background: #000; border-color: #000; color: #fff; }
+.ds-page.booking-page .method-tab:hover { border-color: var(--joa-blue); }
+.ds-page.booking-page .method-tab.active { background: var(--joa-blue); border-color: var(--joa-blue); color: #fff; }
 .ds-page.booking-page .method-note,
 .ds-page.booking-page .zelle-steps { border-radius: 15px; font-size: 14px; line-height: 21px; letter-spacing: 0.85px; }
 .ds-page .pay-sim-note { font-size: 12px; letter-spacing: 0.85px; color: var(--ds-text); }
@@ -365,21 +370,21 @@
 .ds-page.booking-page .ps-fact,
 .ds-page.booking-page .ps-line { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
 .ds-page.booking-page .ps-fact span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ds-ink); }
-.ds-page.booking-page .ps-fact strong { font-weight: 700; color: #000; }
-.ds-page.booking-page .ps-muted strong { color: #a3a6a9; font-weight: 400; }
+.ds-page.booking-page .ps-fact strong { font-weight: 700; color: var(--charcoal); }
+.ds-page.booking-page .ps-muted strong { color: var(--stone-gray); font-weight: 400; }
 .ds-page.booking-page .ps-total { border-color: var(--ds-line); }
 .ds-page.booking-page .ps-total span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ds-ink); }
-.ds-page.booking-page .ps-total-amount { font-family: var(--ds-display); font-size: 40px; line-height: 45px; letter-spacing: 1px; color: #000; }
+.ds-page.booking-page .ps-total-amount { font-family: var(--ds-display); font-size: 40px; line-height: 45px; letter-spacing: 1px; color: var(--charcoal); }
 .ds-page.booking-page :is(.ps-pending, .ps-note) { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
 
 /* ── Step 6: confirmation ── */
-.ds-page.booking-page .confirm-ref { border: 1px solid var(--ds-line); border-radius: 15px; background: #fff; }
+.ds-page.booking-page .confirm-ref { border: 1px solid var(--ds-line); border-radius: 15px; background: var(--warm-white); }
 .ds-page.booking-page .confirm-ref > span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--ds-ink); }
-.ds-page.booking-page .confirm-ref-row strong { font-family: var(--ds-display); font-size: 40px; font-weight: 400; letter-spacing: 2.25px; color: #000; }
+.ds-page.booking-page .confirm-ref-row strong { font-family: var(--ds-display); font-size: 40px; font-weight: 400; letter-spacing: 2.25px; color: var(--charcoal); }
 .ds-page.booking-page .confirm-card { border: 0; border-radius: 15px; background: var(--ds-grey); box-shadow: none; }
 .ds-page.booking-page .confirm-line { font-size: 14px; letter-spacing: 0.85px; color: var(--ds-text); border-color: var(--ds-line); }
 .ds-page.booking-page .confirm-line span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ds-ink); }
-.ds-page.booking-page .confirm-line.total strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: #000; }
+.ds-page.booking-page .confirm-line.total strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
 .ds-page.booking-page .confirm-sub { max-width: 52ch; margin: 0 auto 25.5px; text-align: center; }
 .ds-page.booking-page .confirm-sub a,
 .ds-page.booking-page .confirm-instructions a { color: var(--primary-color); font-weight: 700; text-underline-offset: 3px; }
@@ -389,7 +394,7 @@
 	padding: 20px 25.5px;
 	border: 1px solid var(--ds-line);
 	border-radius: 15px;
-	background: #fff;
+	background: var(--warm-white);
 	text-align: left;
 }
 .ds-page.booking-page .confirm-instructions strong {
@@ -410,18 +415,18 @@
 .ds-page.account-page .trip-thumb { border-radius: 10px; }
 .ds-page.account-page .trip-info p { font-size: 14px; letter-spacing: 0.85px; color: var(--ds-text); }
 .ds-page.account-page .trip-status { border-radius: 3px; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
-.ds-page.account-page .trip-meta strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: #000; }
+.ds-page.account-page .trip-meta strong { font-family: var(--ds-sans); font-size: 18px; font-weight: 700; color: var(--charcoal); }
 .ds-page.account-page .trip-ref { font-size: 12px; letter-spacing: 1.2px; color: var(--ds-text); }
 .ds-page.account-page .trip-detail { padding: 0 25.5px 25.5px; }
 .ds-page.account-page .trip-detail-grid { border-radius: 15px; background: var(--ds-grey); }
 .ds-page.account-page .trip-detail-grid span { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ds-ink); }
-.ds-page.account-page .trip-detail-grid strong { font-size: 14px; color: #000; }
+.ds-page.account-page .trip-detail-grid strong { font-size: 14px; color: var(--charcoal); }
 .ds-page.account-page .link-btn { display: block; margin: 25.5px auto 0; }
 .ds-page .modal-overlay { background: rgba(0, 0, 0, 0.55); }
 .ds-page .star-btn.active { color: var(--primary-color); }
 
 /* ── Terms & Privacy: a centred reading column ── */
-.ds-page.legal-page { padding: calc(65px + 60px) 0 85.5px; background: #fff; }
+.ds-page.legal-page { padding: calc(65px + 60px) 0 85.5px; background: var(--warm-white); }
 .ds-page.legal-page .legal-doc {
 	max-width: calc(860px + 2 * var(--ds-pad));
 	margin: 0 auto;
@@ -439,7 +444,7 @@
 	line-height: 45px;
 	letter-spacing: 2.25px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page.legal-page .legal-effective {
 	margin: 0 0 38.25px;
@@ -459,7 +464,7 @@
 	letter-spacing: 2.6px;
 	line-height: 25.5px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page.legal-page h3 {
 	margin: 25.5px 0 12.75px;
@@ -499,7 +504,7 @@
 	letter-spacing: 1.2px;
 	line-height: 18px;
 	text-transform: uppercase;
-	color: #000;
+	color: var(--charcoal);
 	text-underline-offset: 4px;
 }
 .ds-page.legal-page .legal-switch a:hover { color: var(--primary-color); }
@@ -536,14 +541,14 @@
 	font-weight: 400;
 	line-height: 36px;
 	letter-spacing: 1px;
-	color: #000;
+	color: var(--charcoal);
 }
 .ds-page.booking-page .pay-due-later span { font-weight: 400; letter-spacing: 0.85px; text-transform: none; font-size: 14px; color: var(--ds-text); }
 .ds-page.booking-page .pay-due-note { margin: 6.375px 0 0; font-size: 14px; line-height: 21px; color: var(--ds-text); }
 .ds-page.booking-page .pay-start { display: flex; width: 100%; }
 .ds-page.booking-page .pay-edit { margin-top: -6.375px; }
 .ds-page.booking-page .field input:disabled { color: var(--ds-text); opacity: 0.8; }
-.ds-page.booking-page .ps-schedule .ps-line strong { color: #000; }
+.ds-page.booking-page .ps-schedule .ps-line strong { color: var(--charcoal); }
 
 /* Pop-ups that hold Stripe's form scroll inside the screen */
 .ds-page .modal { max-height: calc(100vh - 40px); overflow-y: auto; }
@@ -561,5 +566,27 @@
 	background: none;
 }
 .ds-page .mini-delta span { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
-.ds-page .mini-delta strong { font-family: var(--ds-display); font-size: 32px; font-weight: 400; line-height: 36px; letter-spacing: 1px; color: #000; }
+.ds-page .mini-delta strong { font-family: var(--ds-display); font-size: 32px; font-weight: 400; line-height: 36px; letter-spacing: 1px; color: var(--charcoal); }
 .ds-page .mini-note { font-size: 14px; line-height: 21px; letter-spacing: 0.85px; color: var(--ds-text); }
+
+/* ── Deposit or pay in full: two outlined choices; the chosen one in blue ── */
+.ds-page.booking-page .pay-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12.75px; margin: 0 0 20px; }
+.ds-page.booking-page .pay-option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px 12px;
+	border: 1px solid var(--sand-line);
+	border-radius: 10px;
+	background: var(--warm-white);
+	cursor: pointer;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ds-page.booking-page .pay-option input { position: absolute; opacity: 0; pointer-events: none; }
+.ds-page.booking-page .pay-option:hover { border-color: var(--joa-blue); }
+.ds-page.booking-page .pay-option.is-on { border-color: var(--joa-blue); box-shadow: inset 0 0 0 1px var(--joa-blue); }
+.ds-page.booking-page .pay-option:has(input:focus-visible) { outline: 2px solid var(--joa-blue); outline-offset: 2px; }
+.ds-page.booking-page .pay-option-title { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; line-height: 18px; text-transform: uppercase; color: var(--charcoal); }
+.ds-page.booking-page .pay-option-amount { font-family: var(--ds-display); font-size: 28px; line-height: 32px; letter-spacing: 1px; color: var(--charcoal); }
+.ds-page.booking-page .pay-option.is-on .pay-option-title { color: var(--joa-blue); }

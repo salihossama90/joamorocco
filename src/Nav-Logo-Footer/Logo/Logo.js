@@ -12,7 +12,8 @@ const Logo = () => {
 	return (
 		<div className="logo-container">
 			<Link to="/" onClick={onClick} aria-label="JOA Morocco home">
-				<img src="/assets/logo.png" alt="logo" />
+				{/* the JOA logo: red letters, green star; transparent, drawn as a vector so it stays sharp */}
+				<img src="/assets/logo-joa.svg" alt="JOA Morocco" width="640" height="309" />
 			</Link>
 		</div>
 	);

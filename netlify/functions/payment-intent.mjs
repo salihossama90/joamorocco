@@ -54,7 +54,8 @@ async function bookingIntent(db, body) {
   }
 
   const quote = computeQuote(tour, adults, children, toddlers);
-  const due = dueAtBooking(quote.totalCents, startDate);
+  // the guest may pay in full instead of the deposit
+  const due = body.payInFull ? { cents: quote.totalCents, kind: "full" } : dueAtBooking(quote.totalCents, startDate);
   const requests = (body.specialRequests || "").toString().trim();
 
   const pi = await createPaymentIntent({

@@ -56,26 +56,47 @@ export default function Navbar({ home = false }) {
 	// closes the menu, so the new page isn't hidden behind it
 	useEffect(() => setIsOpen(false), [location.key]);
 
+	// While open: the page behind doesn't scroll, and Esc closes it
+	useEffect(() => {
+		if (!isOpen) return;
+		const { overflow } = document.body.style;
+		document.body.style.overflow = "hidden";
+		document.documentElement.classList.add("menu-is-open");
+		const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+		document.addEventListener("keydown", onKey);
+		return () => {
+			document.body.style.overflow = overflow;
+			document.documentElement.classList.remove("menu-is-open");
+			document.removeEventListener("keydown", onKey);
+		};
+	}, [isOpen]);
+
 	const close = () => setIsOpen(false);
 
 	return (
 		<nav
 			className={`navbar ${scrolled ? "scrolled" : ""} ${home ? "navbar--home" : ""} ${onLight ? "on-light" : ""} ${isOpen ? "menu-open" : ""}`}
 		>
-			<div
+			{/* a real button: reliable taps on phones, and keyboard/screen-reader friendly */}
+			<button
+				type="button"
 				className={`hamburger ${isOpen ? "open" : ""}`}
 				onClick={() => setIsOpen((o) => !o)}
+				aria-label={isOpen ? "Close menu" : "Open menu"}
+				aria-expanded={isOpen}
+				aria-controls="site-menu"
 			>
 				{[0, 1, 2].map((i) => (
-					<div key={i} className="line" />
+					<span key={i} className="line" />
 				))}
-			</div>
+			</button>
 
 			{isOpen && <div className="blur" onClick={close} />}
 
-			<div className={`nav-links ${isOpen ? "open" : ""}`}>
+			<div className={`nav-links ${isOpen ? "open" : ""}`} id="site-menu">
 				<ul>
 					<li><Link to="/" onClick={close}>Tours</Link></li>
+					<li><Link to="/experiences" onClick={close}>Experiences</Link></li>
 					<li><Link to="/about" onClick={close}>About</Link></li>
 					<li><Link to="/contact" onClick={close}>Contact</Link></li>
 					<li><Link to="/book" onClick={close}>Book</Link></li>

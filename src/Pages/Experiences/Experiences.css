@@ -1,0 +1,57 @@
+/* Experiences: twelve cards on the sand band, in the day cards' style
+   (15px corners, the shared shadow, warm white) */
+.ds-page.exp-page .exp-inner { max-width: calc(1180px + 2 * var(--ds-pad)); }
+.ds-page.exp-page .exp-grid {
+	display: grid;
+	gap: 25.5px;
+	margin-top: 38.25px;
+}
+@media (min-width: 640px) {
+	.ds-page.exp-page .exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+	.ds-page.exp-page .exp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ds-page.exp-page .exp-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 15px;
+	background: var(--warm-white);
+	box-shadow: 2px 3px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.ds-page.exp-page .exp-photo {
+	aspect-ratio: 4 / 3;
+	background-position: center;
+	background-size: cover;
+	background-color: var(--sand-line);
+}
+.ds-page.exp-page .exp-photo--empty {
+	display: grid;
+	place-items: center;
+	background: var(--sand);
+	border-bottom: 1px solid var(--sand-line);
+}
+.ds-page.exp-page .exp-photo--empty span {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	color: var(--stone-gray);
+}
+.ds-page.exp-page .exp-body { padding: 25.5px; }
+.ds-page.exp-page .exp-text {
+	margin: 0;
+	font-size: 17px;
+	line-height: 25.5px;
+	letter-spacing: 0.85px;
+	color: var(--charcoal);
+}
+.ds-page.exp-page .exp-cta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6.375px;
+	max-width: 620px;
+	margin: 60px auto 0;
+}

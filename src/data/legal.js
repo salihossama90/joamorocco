@@ -6,9 +6,9 @@ export const EFFECTIVE_DATE = "28 September 2026";
 const CONTACT = [
 	"JOA",
 	"Email: joamorocco@gmail.com",
-	"Website: joamorocco.netlify.app",
+	"Website: joamorocco2.netlify.app",
 	"Phone: +1 614-601-7897",
-	"Address: 580 Riverview Dr, Columbus, OH, USA",
+	// JOA is fully digital: no street address
 ];
 
 export const TERMS = {

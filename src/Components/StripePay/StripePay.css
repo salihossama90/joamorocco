@@ -7,5 +7,5 @@
 	letter-spacing: 0.85px;
 	line-height: 18px;
 	text-align: center;
-	color: #52575c;
+	color: var(--charcoal);
 }

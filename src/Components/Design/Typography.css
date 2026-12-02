@@ -1,0 +1,31 @@
+/* ══════════════════════════════════════════════
+   Site typography (loaded last): Rakkas for the big display titles,
+   El Messiri for section and card titles, Cairo for everything else (the
+   --ds-sans / --home-sans fonts). Rakkas is wide, so display titles use 1px
+   letter spacing (sizes and line heights unchanged).
+══════════════════════════════════════════════ */
+.ds-page :is(.ds-heading, .ds-title, .ti-title, .tit-day-title, .tour-contact-title, .book-cta-inner h3, .content-heading, .modal-head h3, .exp-card h3),
+.ds-page.legal-page h2,
+.ds-page.booking-page h3,
+.ds-page.account-page h3,
+.abar-panel-title,
+.home .home-statement,
+.home .home-trip h3,
+.home .home-subtitle {
+	font-family: "El Messiri", Georgia, serif;
+	font-weight: 600;
+}
+.home .home-subtitle { font-weight: 500; }
+
+/* display titles: Rakkas, 1px letter spacing */
+.ds-page :is(.ti-hero-title, .tit-place, .tbk-title, .about-title, .about-closing, .ds-display),
+.ds-page.booking-page :is(.step-head h1, .step-confirm h1, .ps-total-amount, .confirm-ref-row strong, .pay-due-row strong, .pay-option-amount),
+.ds-page.account-page .account-header h1,
+.ds-page.legal-page h1,
+.ds-page .mini-delta strong,
+.home .home-hero-title,
+.home .home-section-title {
+	font-family: "Rakkas", Georgia, serif;
+	font-weight: 400;
+	letter-spacing: 1px;
+}

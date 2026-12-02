@@ -60,20 +60,11 @@ const ContentSection = ({ information, tourPlan, stops, reviews, tour, design, h
 		<>
 			{hideIntro ? (
 				// the overview above already has the intro: the day-by-day
-				// itinerary, the featured reviews, then Contact us + Book this tour
-				// as cards in the itinerary's style
+				// itinerary, then Contact us + Book this tour as cards in the
+				// itinerary's style (reviews are off until there are real ones)
 				<>
 					{stops && <TourItinerary tourPlan={tourPlan} stops={stops} tour={tour} />}
-					<section className="content-section" data-tone="light">
-						<div className="content-destination-page">
-							<div className="content-container content-container--solo content-container--reviews">
-								<h2 className="content-heading" id="tour-reviews">
-									Reviews
-								</h2>
-								<ReviewsContent info={reviews} tour={tour} design quotesOnly />
-							</div>
-						</div>
-					</section>
+					{/* reviews come back once there are real ones (ReviewsContent quotesOnly) */}
 					<section className="tbk" id="book" data-tone="light" aria-labelledby="tbk-title">
 						<div className="tbk-inner">
 							<div className="tbk-main">
