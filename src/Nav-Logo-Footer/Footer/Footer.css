@@ -303,5 +303,7 @@ footer {
         mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
     .fh-flag { order: -1; width: auto; height: 180px; } /* room for the star */
+    /* phones: no Get in touch list (the chat button and Contact page cover it) */
+    .fh-col--reach { display: none; }
     .fh-body { padding-top: 40px; }
 }
