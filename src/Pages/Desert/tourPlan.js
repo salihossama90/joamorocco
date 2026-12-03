@@ -5,7 +5,7 @@ const px = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jp
 const tourPlan = [
 	{
 		day: 1,
-		images: [px(2404046)],
+		images: [{ src: "/assets/days/desert-1-casablanca.jpg", focus: "50% 55%" }],
 		title: "Arrival in Casablanca → Drive to Fes",
 		description: "Land in Morocco, stand inside its most iconic mosque, and head for the old imperial capital.",
 		activities: [
@@ -18,7 +18,7 @@ const tourPlan = [
 	},
 	{
 		day: 2,
-		images: [px(30283794)],
+		images: [{ src: "/assets/days/desert-2-fes-tannery.jpg", focus: "55% 55%" }],
 		title: "Fes — Imperial City Experience",
 		description: "A full day inside the world's largest living medieval medina.",
 		activities: [
@@ -32,7 +32,7 @@ const tourPlan = [
 	},
 	{
 		day: 3,
-		images: [px(34187460)],
+		images: [{ src: "/assets/days/desert-3-camp-breakfast.jpg", focus: "50% 75%" }],
 		title: "Fes → Ifrane → Merzouga (Sahara Gateway)",
 		description: "Cross the Middle Atlas and ride a camel into the great dunes by sunset.",
 		activities: [
@@ -49,7 +49,7 @@ const tourPlan = [
 	},
 	{
 		day: 4,
-		images: [px(30710164)],
+		images: [{ src: "/assets/days/desert-4-horse-riding.jpg", focus: "50% 45%" }],
 		title: "Sahara Desert Experience — Horse Riding Day",
 		description: "A full day in the dunes on horseback and by 4x4, among the nomad families.",
 		activities: [
@@ -63,7 +63,7 @@ const tourPlan = [
 	},
 	{
 		day: 5,
-		images: [px(28829635)],
+		images: [{ src: "/assets/days/desert-5-ait-ben-haddou.jpg", focus: "50% 45%" }],
 		title: "Merzouga → Aït Benhaddou → Marrakech (Scenic Journey Day)",
 		description: "A long, beautiful drive from the dunes to the Red City, by way of the earthen ksar of a hundred films.",
 		activities: [
@@ -77,7 +77,7 @@ const tourPlan = [
 	},
 	{
 		day: 6,
-		images: [px(15360680)],
+		images: [{ src: "/assets/days/desert-6-el-badi.jpg", focus: "50% 60%" }],
 		title: "Marrakech — Cultural Experience",
 		description: "Palaces, souks, and the greatest square in North Africa.",
 		activities: [
@@ -91,7 +91,7 @@ const tourPlan = [
 	},
 	{
 		day: 7,
-		images: [px(25791913)],
+		images: [{ src: "/assets/days/desert-7-majorelle.jpg", focus: "50% 55%" }],
 		title: "Marrakech — Cultural & Leisure Experience",
 		description: "Drift in a hot-air balloon as the sky turns gold, then a slower day of gardens, cooking, and a traditional hammam.",
 		activities: [
