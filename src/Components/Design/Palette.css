@@ -8,7 +8,6 @@
 /* ── Orange calls to action ── */
 .navbar--home .nav-consult,
 .abar-book,
-.tit .tit-map-btn,
 .ds-page .content-container--solo .book-cta-btn,
 .ds-page .tbk .book-cta-btn,
 .ds-page.booking-page .stripe-pay-btn,
@@ -20,7 +19,6 @@
 }
 .navbar--home .nav-consult:hover,
 .abar-book:hover,
-.tit .tit-map-btn:hover,
 .ds-page .content-container--solo .book-cta-btn:hover,
 .ds-page .tbk .book-cta-btn:hover,
 .ds-page.booking-page .stripe-pay-btn:hover:not(:disabled),
@@ -29,11 +27,6 @@
 	background-color: var(--joa-orange-dark);
 	border-color: var(--joa-orange-dark);
 	color: #fff;
-}
-/* the map button's attention pulse, in orange */
-@keyframes titPulse {
-	0% { box-shadow: 0 0 0 0 rgba(255, 154, 0, 0.6); }
-	45%, 100% { box-shadow: 0 0 0 14px rgba(255, 154, 0, 0); }
 }
 /* other buttons turn a deeper blue on hover (they used to turn orange) */
 .ds-page :is(.ds-btn, .btn-primary):hover:not(:disabled),
@@ -56,19 +49,6 @@
    Moroccan touches (red and green as decoration; blue and orange stay the
    clickable colours)
 ══════════════════════════════════════════════ */
-/* faint eight-point zellige stars on the sand sections */
-/* (.App prefix: the itinerary and booking styles load later and would
-   otherwise reset the background) */
-.App .tit,
-.App .tbk,
-.App .ds-page .ds-section--grey,
-.App .ds-page.booking-page,
-.App .ds-page.account-page {
-	background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><defs><g id='s'><rect x='-13' y='-13' width='26' height='26'/><rect x='-13' y='-13' width='26' height='26' transform='rotate(45)'/></g></defs><g fill='none' stroke='%23006233' stroke-opacity='0.06' stroke-width='1.2'><use href='%23s' x='40' y='40'/><use href='%23s' x='0' y='0'/><use href='%23s' x='80' y='0'/><use href='%23s' x='0' y='80'/><use href='%23s' x='80' y='80'/></g></svg>");
-	background-size: 80px 80px;
-	background-position: center top;
-}
-
 /* tour overview: "Included" as a list with green ticks */
 .ds-page .ti-included { margin: 30px auto 0; max-width: 720px; }
 .ds-page .ti-included-title {
@@ -88,7 +68,12 @@
 	text-align: left;
 }
 @media (min-width: 769px) {
-	.ds-page .ti-included ul { grid-template-columns: 1fr 1fr; }
+	/* two columns, read top to bottom down the left column first */
+	.ds-page .ti-included ul {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: repeat(3, auto);
+		grid-auto-flow: column;
+	}
 }
 .ds-page .ti-included li {
 	position: relative;

@@ -232,10 +232,25 @@
 		display: flex;
 		flex-direction: column;
 		position: sticky;
-		top: 90px; /* clears the 65px header */
+		/* fills the screen below the 65px header, with the map centred in it */
+		top: 65px;
+		height: calc(100vh - 65px);
+		justify-content: center;
 		/* runs past the page's right margin to the screen edge, like the reference */
 		margin-right: calc(-1 * max(var(--tit-pad), (100vw - 1369px) / 2 + var(--tit-pad)));
 	}
+}
+/* heading over the map, in the site's section-title style */
+.tit .tit-map-title {
+	margin: 0 0 6px;
+	font-family: "El Messiri", Georgia, serif;
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: 2.6px;
+	line-height: 1.3;
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--charcoal);
 }
 .tit .tit-map-svg {
 	display: block;
@@ -265,16 +280,21 @@
 	letter-spacing: 0.85px;
 	fill: var(--stone-gray);
 }
+/* Moroccan flag colours: green route lines, red stops. Ahead of you the
+   line is a light dotted green and the stops a soft red; once reached the
+   line turns solid green and the stop full red */
 .tit .tit-map-leg {
-	stroke: var(--stone-gray);
+	stroke: var(--moroccan-green);
+	stroke-opacity: 0.55;
 	stroke-width: 1.5;
 	stroke-dasharray: 2 5;
 	stroke-linecap: round;
-	transition: stroke 0.4s ease;
+	transition: stroke-opacity 0.4s ease;
 }
-.tit .tit-map-leg.is-done { stroke: var(--primary-color); stroke-width: 2.5; stroke-dasharray: none; }
-.tit .tit-map-stop circle { fill: var(--charcoal); transition: fill 0.4s ease; }
-.tit .tit-map-stop.is-done circle { fill: var(--primary-color); }
+.tit .tit-map-leg.is-done { stroke-opacity: 1; stroke-width: 2.5; stroke-dasharray: none; }
+/* soft red is the flag red at 45% over the sand, solid so lines don't show through */
+.tit .tit-map-stop circle { fill: #DB8F86; transition: fill 0.4s ease; }
+.tit .tit-map-stop.is-done circle { fill: var(--moroccan-red); }
 .tit .tit-map-stop text {
 	font-family: var(--ds-sans);
 	font-size: 11px;
@@ -284,90 +304,7 @@
 	fill: var(--charcoal);
 	transition: fill 0.4s ease;
 }
-.tit .tit-map-stop.is-done text { fill: var(--primary-color); }
-
-/* ── Book this tour, on the map above Tangier ── */
-.tit .tit-map-book {
-	/* in the map column's flow, so it sits above Tangier at any screen height */
-	flex: none;
-	position: relative;
-	z-index: 1;
-	margin: 25.5px 0 0; /* a step down from the top, then the map below it */
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 6.375px;
-}
-/* small label type */
-.tit .tit-map-price {
-	margin: 0;
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 1.2px;
-	line-height: 18px;
-	text-transform: uppercase;
-	color: var(--charcoal);
-	opacity: 1;
-}
-/* the site's small black button (homepage hero buttons) */
-.tit .tit-map-btn {
-	display: inline-flex;
-	align-items: center;
-	height: 40px;
-	padding: 10px 20px;
-	border: 1px solid var(--joa-blue);
-	border-radius: 3px;
-	background: var(--joa-blue);
-	color: #fff;
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 1.2px;
-	line-height: 12px;
-	text-transform: uppercase;
-	text-decoration: none;
-	box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.2);
-	transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-.tit .tit-map-btn:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: #fff; }
-
-/* drawing the eye: every few seconds a light sweeps across the button and
-   an orange ring pulses out from it (stops on hover and for reduced motion) */
-.tit .tit-map-btn {
-	position: relative;
-	background-image: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
-	background-size: 250% 100%;
-	background-position: 150% 0;
-	background-repeat: no-repeat;
-	animation: titShine 3.2s ease-in-out 1s infinite;
-}
-.tit .tit-map-btn::after {
-	content: "";
-	position: absolute;
-	inset: -1px;
-	border-radius: 3px;
-	pointer-events: none;
-	animation: titPulse 3.2s ease-out 1s infinite;
-}
-.tit .tit-map-btn:hover,
-.tit .tit-map-btn:hover::after { animation: none; }
-/* and the label + button drift gently, like something floating on the map */
-.tit .tit-map-book { animation: titFloat 5s ease-in-out infinite; }
-.tit .tit-map-book:hover { animation-play-state: paused; }
-@keyframes titFloat {
-	0%, 100% { transform: translate(0, 0); }
-	25% { transform: translate(4px, -5px); }
-	50% { transform: translate(0, -8px); }
-	75% { transform: translate(-4px, -4px); }
-}
-@keyframes titShine {
-	0% { background-position: 150% 0; }
-	35%, 100% { background-position: -50% 0; }
-}
-@keyframes titPulse {
-	0% { box-shadow: 0 0 0 0 rgba(255, 104, 26, 0.6); }
-	45%, 100% { box-shadow: 0 0 0 14px rgba(255, 104, 26, 0); }
-}
-.tit .tit-map-btn:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+.tit .tit-map-stop.is-done text { fill: var(--moroccan-red); }
 
 /* ── Phones: each day folds into a compact row (photo, "Day n", title, +)
    that opens on tap, so the 8–11 days take about one screen. Desktop
@@ -459,5 +396,4 @@
 	.tit .tit-day.is-open :is(.tit-photos, .tit-day-text) { animation: none; }
 	.tit .tit-photos img, .tit .tit-map-leg, .tit .tit-map-stop circle,
 	.tit .tit-map-stop text { transition: none; }
-	.tit .tit-map-btn, .tit .tit-map-btn::after, .tit .tit-map-book { animation: none; }
 }

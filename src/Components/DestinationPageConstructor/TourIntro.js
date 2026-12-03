@@ -11,7 +11,7 @@ export const TourImageHero = ({ image, country, title, subtitle }) => (
 	<section className="ti-hero" style={{ backgroundImage: `url("${image}")` }}>
 		<div className="ti-hero-scrim" aria-hidden="true" />
 		<div className="ti-hero-text">
-			<p className="ti-hero-country">{country}</p>
+			{country && <p className="ti-hero-country">{country}</p>}
 			<h1 className="ti-hero-title">{title}</h1>
 			<p className="ti-hero-sub">{subtitle}</p>
 		</div>
@@ -21,7 +21,7 @@ export const TourImageHero = ({ image, country, title, subtitle }) => (
 	</section>
 );
 
-export const TourOverview = ({ tour, information, country }) => {
+export const TourOverview = ({ tour, information }) => {
 	const t = getTour(tour);
 	const tiers = t?.tiers || [];
 	// lowest rate is the largest group's tier
@@ -35,7 +35,6 @@ export const TourOverview = ({ tour, information, country }) => {
 	return (
 		<section className="ti-overview" data-tone="light">
 			<div className="ti-col">
-				<p className="ti-eyebrow">{country}</p>
 				<h2 className="ti-title">{information.title}</h2>
 				{paragraphs.map((p) => (
 					<p className="ti-body" key={p}>

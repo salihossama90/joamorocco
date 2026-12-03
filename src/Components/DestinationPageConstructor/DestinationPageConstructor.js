@@ -19,11 +19,10 @@ const DestinationPage = ({ reviews, information, tourPlan, stops, gallery, theme
 			<>
 				<TourImageHero
 					image={heroImage}
-					country={country}
 					title={information.title}
 					subtitle={getTour(tour)?.tagline}
 				/>
-				<TourOverview tour={tour} information={information} country={country} />
+				<TourOverview tour={tour} information={information} />
 			</>
 		) : (
 			<HeroSection gallery={gallery} />

@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { getTour } from "../../../data/tours";
 import { MAP, MOROCCO, NEIGHBOURS } from "./routeMapLand";
 import "./TourItinerary.css";
 
@@ -117,8 +115,7 @@ const RouteMap = ({ stops, active }) => {
 	);
 };
 
-const TourItinerary = ({ tourPlan, stops, tour }) => {
-	const from = getTour(tour)?.tiers?.at(-1)?.pp;
+const TourItinerary = ({ tourPlan, stops }) => {
 	const [active, setActive] = useState(0);
 	const stopRefs = useRef([]);
 	// phones: each day is a compact row that opens on tap (desktop shows all)
@@ -208,16 +205,7 @@ const TourItinerary = ({ tourPlan, stops, tour }) => {
 					))}
 				</div>
 				<aside className="tit-map">
-					{/* booking, always in reach while reading the days: in the sea
-					    above Tangier, clear of the route */}
-					{tour && (
-						<div className="tit-map-book">
-							{from && <p className="tit-map-price">From {from}pp</p>}
-							<Link to={`/book?tour=${tour}`} className="tit-map-btn">
-								Book this tour
-							</Link>
-						</div>
-					)}
+					<h2 className="tit-map-title">Your route</h2>
 					<RouteMap stops={stops} active={active} />
 				</aside>
 			</div>

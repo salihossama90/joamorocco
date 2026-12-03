@@ -157,17 +157,20 @@ const Hero = () => {
 			<div className="home-hero-scrim" />
 			<div className="home-hero-content" key={slide.key}>
 				<p className="home-eyebrow">{slide.meta}</p>
-				<h1 className="home-hero-title">{slide.title}</h1>
+				<h1 className="home-hero-title">
+					<Link to={slide.route}>{slide.title}</Link>
+				</h1>
 				<div className="home-hero-actions">
 					<SlideActions slide={slide} />
 				</div>
 			</div>
 
 			<div className="home-hero-controls">
-				<button type="button" className="home-hero-next" onClick={() => go(1)}>
+				{/* opens the next trip's page (the arrows and bars switch slides) */}
+				<Link to={next.route} className="home-hero-next">
 					<span className="home-hero-next-label">Next</span>
 					<span className="home-hero-next-name">{next.title}</span>
-				</button>
+				</Link>
 				<div className="home-hero-bars">
 					{SLIDES.map((s, k) => (
 						<button
@@ -365,6 +368,8 @@ export const Explore = ({
 						key={t.key}
 						style={{ backgroundImage: `url(${t.image})` }}
 					>
+						{/* the whole card opens the trip; the button stays the visible cue */}
+						<Link to={t.route} className="home-trip-cover" tabIndex={-1} aria-hidden="true" />
 						<span className="home-trip-meta">{t.meta}</span>
 						<div className="home-trip-body">
 							<span className="home-trip-place">{t.place}</span>

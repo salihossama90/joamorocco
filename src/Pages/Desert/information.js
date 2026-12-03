@@ -20,11 +20,11 @@ const information = {
 	],
 	included: [
 		"Private Mercedes-Benz Vito transport with a professional driver",
+		"Professional local guides throughout",
 		"Handpicked hotels and riads with daily breakfast",
 		"Two nights in a luxury Sahara desert camp",
-		"Camel trek",
-		"Professional local guides throughout",
 		"All listed excursions and entrance fees",
+		"Airport pickup and drop-off",
 	],
 	notIncluded: ["International flights", "Travel insurance", "Lunches & dinners unless noted", "Personal expenses"],
 };
