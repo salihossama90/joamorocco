@@ -169,6 +169,7 @@
 .home-hero-next {
 	display: flex;
 	flex-direction: column;
+	width: fit-content; /* hover only over the words, not the whole row */
 	align-items: flex-start;
 	padding: 6px 0;
 	background: none;
@@ -196,7 +197,8 @@
 	line-height: 21.6px;
 	text-transform: none;
 }
-.home-hero-next:hover .home-hero-next-name { text-decoration: underline; text-underline-offset: 4px; }
+.home-hero-next-name { transition: color 0.25s ease, transform 0.25s ease; }
+.home-hero-next:hover .home-hero-next-name { color: var(--joa-orange); transform: translateX(6px); }
 .home-hero-bars { display: flex; gap: 8px; margin-top: 8px; }
 /* reference computed progress bar: 36px × 3px, track rgba(255,255,255,.35) */
 .home-hero-bar {
@@ -869,3 +871,16 @@
 .home-trip-meta { z-index: 2; pointer-events: none; }
 .home-trip-body { z-index: 2; pointer-events: none; }
 .home-trip-body a { pointer-events: auto; }
+
+/* ── "Choose Your Morocco" band at the foot of the other pages: a warm
+   Moroccan gold with charcoal text, between the sand above and the red flag
+   footer (the homepage's own trips section stays charcoal) ── */
+.home--band .home-explore { background: linear-gradient(180deg, #D8B26A 0%, #CFA65C 55%, #C49A50 100%); color: var(--charcoal); }
+.home--band .home-section-title,
+.home--band .home-subtitle,
+.home--band .home-explore-intro { color: var(--charcoal); }
+/* below 1024px the arrows sit on the band, not over the photos */
+@media (max-width: 1023px) {
+	.home--band .home-round-arrow { color: var(--charcoal); border-color: rgba(58, 58, 60, 0.45); }
+	.home--band .home-round-arrow:hover { background: rgba(58, 58, 60, 0.1); }
+}

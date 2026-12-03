@@ -115,7 +115,7 @@ const RouteMap = ({ stops, active }) => {
 	);
 };
 
-const TourItinerary = ({ tourPlan, stops }) => {
+const TourItinerary = ({ tourPlan, stops, tour }) => {
 	const [active, setActive] = useState(0);
 	const stopRefs = useRef([]);
 	// phones: each day is a compact row that opens on tap (desktop shows all)
@@ -154,7 +154,7 @@ const TourItinerary = ({ tourPlan, stops }) => {
 	const byDay = Object.fromEntries(tourPlan.map((d) => [d.day, d]));
 
 	return (
-		<section className="tit" id="tour-plan" data-tone="light" aria-label="Day-by-day itinerary">
+		<section className={`tit tit--${tour}`} id="tour-plan" data-tone="light" aria-label="Day-by-day itinerary">
 			<div className="tit-inner">
 				<div className="tit-main">
 					<span className="tit-line" aria-hidden="true" />

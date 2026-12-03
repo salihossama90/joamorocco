@@ -48,7 +48,7 @@ function App() {
 				</div>
 				<Outlet />
 				{showTrips && (
-					<div className="home">
+					<div className="home home--band" data-tone="light">
 						{/* Same trips section as the homepage, with this page's own heading */}
 						<Explore
 							title="Choose Your Morocco"
