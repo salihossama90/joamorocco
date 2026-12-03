@@ -263,7 +263,7 @@ footer {
     .fh-links { justify-content: center; }
 }
 @media (min-width: 780px) {
-    .fh-col--reach { text-align: right; }
+    .fh-col--welcome { text-align: right; }
 }
 /* phones: everything centred */
 @media (max-width: 779px) {
@@ -303,7 +303,44 @@ footer {
         mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
     .fh-flag { order: -1; width: auto; height: 180px; } /* room for the star */
-    /* phones: no Get in touch list (the chat button and Contact page cover it) */
-    .fh-col--reach { display: none; }
+    /* phones: just the brand (the welcome and time are for wider screens) */
+    .fh-col--welcome { display: none; }
     .fh-body { padding-top: 40px; }
+}
+
+/* right column: a welcome in Arabic and the time in Morocco */
+.fh-marhaba {
+    margin: 0 0 18px;
+    font-family: "El Messiri", Georgia, serif;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--warm-white);
+}
+.fh-time {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    color: var(--fh-soft);
+}
+.fh-time-now {
+    display: block;
+    margin-top: 2px;
+    font-family: "Rakkas", Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: none;
+    color: var(--warm-white);
+    font-variant-numeric: tabular-nums;
+}
+.fh-time-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--fh-soft);
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SocialMediaIcons from "../SocialMediaIcons/SocialMediaIcons";
 import "./Footer.css";
@@ -14,12 +14,6 @@ const CONTACT = [
 
 const SOCIAL = ["Facebook", "Instagram", "TikTok", "YouTube"];
 
-// Homepage footer: ways to reach us
-const REACH = [
-	...CONTACT,
-	{ label: "WhatsApp", href: "https://wa.me/16146017897", external: true },
-	{ label: "Free consultation", to: "/contact?topic=consultation" },
-];
 const LEGAL = [
 	{ label: "Terms & Conditions", to: "/terms" },
 	{ label: "Privacy Policy", to: "/privacy" },
@@ -61,8 +55,23 @@ function FlagVideo() {
 	);
 }
 
+// The time in Morocco right now (Africa/Casablanca), updated every 20s
+const moroccoTime = () =>
+	new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Casablanca", hour: "numeric", minute: "2-digit" })
+		.format(new Date())
+		.toLowerCase();
+function MoroccoTime() {
+	const [time, setTime] = useState(moroccoTime);
+	useEffect(() => {
+		const id = setInterval(() => setTime(moroccoTime()), 20000);
+		return () => clearInterval(id);
+	}, []);
+	return <time className="fh-time-now">{time}</time>;
+}
+
 // Homepage footer: a waving Moroccan flag (its green star in the middle)
-// with the brand on the left and contact on the right; copyright and legal
+// with the brand on the left and a welcome with the time in Morocco on the
+// right; copyright and legal
 // on one line
 const HomeFooter = () => (
 	<footer className="footer--home" data-tone="red">
@@ -77,21 +86,14 @@ const HomeFooter = () => (
 			</div>
 			{/* keeps the middle free for the flag's star */}
 			<div className="fh-flag" aria-hidden="true" />
-			<div className="fh-col fh-col--reach">
-				<p className="fh-head">Get in touch</p>
-				<ul>
-					{REACH.map(({ label, href, to, external }) => (
-						<li key={label}>
-							{to ? (
-								<Link to={to}>{label}</Link>
-							) : (
-								<a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-									{label}
-								</a>
-							)}
-						</li>
-					))}
-				</ul>
+			<div className="fh-col fh-col--welcome">
+				<p className="fh-marhaba" lang="ar" dir="rtl">
+					مرحبا
+				</p>
+				<p className="fh-time">
+					In Marrakech it's <MoroccoTime />
+				</p>
+				<p className="fh-time-note">Local team, local time. When you're ready to plan, we're already here.</p>
 			</div>
 		</div>
 		<div className="fh-bottom">

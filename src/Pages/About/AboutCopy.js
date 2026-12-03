@@ -21,12 +21,13 @@ const AboutCopy = ({ emphasis = false, closingClass }) => {
 				memorizing it.
 			</p>
 			<p>
-				Every journey begins with a conversation: what inspires you, how you
-				like to travel, and, above all, <Em>how you want to feel</Em> when you return
-				home. From there, we shape every detail around you — from private
-				riads tucked inside ancient medinas to nights beneath the Sahara
-				stars, from intimate culinary experiences to roads through the Atlas
-				Mountains.
+				What sets us apart is simple — for us, this is personal. We don't
+				count a journey in sights seen, but in how our guests are received.
+				Hospitality isn't a service we sell; it's who we are, and our joy is
+				in doing it properly: a majestic riad behind an unmarked medina door,
+				a night in the ancient desert's silence, medinas alive as they've
+				been for a thousand years, nature of real beauty — and a culture that
+				embraces a guest like one of its own.
 			</p>
 			<p className={closingClass}>
 				Because Morocco isn't something to simply see.
