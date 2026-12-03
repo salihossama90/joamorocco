@@ -4,22 +4,21 @@ import SocialMediaIcons from "../SocialMediaIcons/SocialMediaIcons";
 import useScrolled from "../../hooks/useScrolled";
 import "./Navbar.css";
 
-// True while the middle of the bar (40px down) is over a `data-tone="light"`
-// section. Passive, rAF-throttled like useScrolled.
-function useOnLightSection(enabled) {
-	const [onLight, setOnLight] = useState(false);
+// The `data-tone` of the section under the middle of the bar (40px down):
+// "light", "red" or null. Passive, rAF-throttled like useScrolled.
+function useSectionTone(enabled) {
+	const [tone, setTone] = useState(null);
 
 	useEffect(() => {
-		if (!enabled) return setOnLight(false);
+		if (!enabled) return setTone(null);
 		let ticking = false;
 		const check = () => {
 			ticking = false;
-			setOnLight(
-				[...document.querySelectorAll('[data-tone="light"]')].some((el) => {
-					const r = el.getBoundingClientRect();
-					return r.top <= 40 && r.bottom > 40;
-				})
-			);
+			const under = [...document.querySelectorAll("[data-tone]")].find((el) => {
+				const r = el.getBoundingClientRect();
+				return r.top <= 40 && r.bottom > 40;
+			});
+			setTone(under ? under.dataset.tone : null);
 		};
 		const onScroll = () => {
 			if (ticking) return;
@@ -35,7 +34,7 @@ function useOnLightSection(enabled) {
 		};
 	}, [enabled]);
 
-	return onLight;
+	return tone;
 }
 
 // Rewritten from a class component that scanned every DOM node with
@@ -49,7 +48,8 @@ function useOnLightSection(enabled) {
 export default function Navbar({ home = false }) {
 	const [isOpen, setIsOpen] = useState(false);
 	const scrolled = useScrolled(60);
-	const onLight = useOnLightSection(home);
+	const tone = useSectionTone(home);
+	const onLight = tone === "light";
 	const location = useLocation();
 
 	// Any navigation (including the logo, which lives outside this menu)
@@ -75,7 +75,7 @@ export default function Navbar({ home = false }) {
 
 	return (
 		<nav
-			className={`navbar ${scrolled ? "scrolled" : ""} ${home ? "navbar--home" : ""} ${onLight ? "on-light" : ""} ${isOpen ? "menu-open" : ""}`}
+			className={`navbar ${scrolled ? "scrolled" : ""} ${home ? "navbar--home" : ""} ${onLight ? "on-light" : ""} ${tone === "red" ? "on-red" : ""} ${isOpen ? "menu-open" : ""}`}
 		>
 			{/* a real button: reliable taps on phones, and keyboard/screen-reader friendly */}
 			<button

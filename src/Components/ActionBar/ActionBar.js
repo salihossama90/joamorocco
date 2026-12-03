@@ -40,15 +40,20 @@ export default function ActionBar() {
 	}, [open]);
 
 	// Homepage: the bar waits below the video and slides up once the white
-	// "Jewel Of Africa" section is in view (phones and tablets; see the CSS)
+	// "Jewel Of Africa" section is in view (phones and tablets; see the CSS).
+	// Every page: over the red footer the Book now button turns green
 	const [belowHero, setBelowHero] = useState(pathname !== "/");
+	const [overFooter, setOverFooter] = useState(false);
 	useEffect(() => {
-		if (pathname !== "/") return setBelowHero(true);
 		let frame = 0;
 		const check = () => {
 			frame = 0;
-			const about = document.querySelector(".home-about");
-			setBelowHero(!!about && about.getBoundingClientRect().top < window.innerHeight - 120);
+			if (pathname === "/") {
+				const about = document.querySelector(".home-about");
+				setBelowHero(!!about && about.getBoundingClientRect().top < window.innerHeight - 120);
+			} else setBelowHero(true);
+			const footer = document.querySelector(".footer--home");
+			setOverFooter(!!footer && footer.getBoundingClientRect().top < window.innerHeight - 45);
 		};
 		const onScroll = () => frame || (frame = requestAnimationFrame(check));
 		check();
@@ -67,7 +72,7 @@ export default function ActionBar() {
 	if (HIDE_ON.includes(pathname)) return null;
 
 	return (
-		<div className={`abar${belowHero ? "" : " abar--wait"}`} role="region" aria-label="Book or chat">
+		<div className={`abar${belowHero ? "" : " abar--wait"}${overFooter ? " abar--on-red" : ""}`} role="region" aria-label="Book or chat">
 			{open && (
 				<div className="abar-panel" ref={panelRef} role="dialog" aria-label="Chat with us">
 					<p className="abar-panel-title">Chat with us</p>

@@ -30,11 +30,7 @@ export const TourOverview = ({ tour, information, country }) => {
 		? information.description
 		: [information.description];
 	// "a, b, and c" — items after the first start lower-case mid-sentence
-	const included = (information.included || []).map((item, i) =>
-		i === 0 ? item : item.charAt(0).toLowerCase() + item.slice(1)
-	);
-	const includedText =
-		included.length > 1 ? `${included.slice(0, -1).join(", ")}, and ${included.at(-1)}` : included[0];
+	const included = information.included || [];
 
 	return (
 		<section className="ti-overview" data-tone="light">
@@ -46,10 +42,15 @@ export const TourOverview = ({ tour, information, country }) => {
 						{p}
 					</p>
 				))}
-				{includedText && (
-					<p className="ti-body">
-						<strong>Included:</strong> {includedText}.
-					</p>
+				{included.length > 0 && (
+					<div className="ti-included">
+						<p className="ti-included-title">Included</p>
+						<ul>
+							{included.map((item) => (
+								<li key={item}>{item}</li>
+							))}
+						</ul>
+					</div>
 				)}
 			</div>
 

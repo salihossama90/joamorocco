@@ -219,8 +219,8 @@
         bottom: 0;
         left: 0;
         width: 0;
-        height: 1px;
-        background: var(--primary-color);
+        height: 2px;
+        background: var(--moroccan-red);
         transition: width 0.25s ease;
     }
     .nav-links a:hover { color: #fff; }
@@ -295,6 +295,10 @@
 /* block, so the image's text baseline gap doesn't nudge it off-centre */
 .App:has(.navbar--home) .logo-container a,
 .App:has(.navbar--home) .logo-container img { display: block; }
+/* over the red footer the red logo would vanish: fade it out there (the
+   footer carries the name) */
+.App:has(.navbar--home) .logo-container { transition: opacity 0.25s ease, filter 0.25s ease; }
+.App:has(.navbar--home.on-red) .logo-container { opacity: 0; pointer-events: none; }
 /* over light sections the logo needs no edge */
 .App:has(.navbar--home.on-light) .logo-container { filter: none; }
 
@@ -340,7 +344,7 @@
         line-height: 18px;
         text-transform: uppercase;
         color: #fff;
-        padding-bottom: 0;
+        padding-bottom: 3px; /* room for the red hover underline */
         transition: color 0.25s ease;
     }
     .navbar--home.on-light .nav-links a { color: var(--charcoal); }

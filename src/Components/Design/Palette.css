@@ -51,3 +51,61 @@
 
 /* calendar legend swatches: warm white, not pure white */
 .ds-page .sw-soon { background: var(--warm-white); }
+
+/* ══════════════════════════════════════════════
+   Moroccan touches (red and green as decoration; blue and orange stay the
+   clickable colours)
+══════════════════════════════════════════════ */
+/* faint eight-point zellige stars on the sand sections */
+/* (.App prefix: the itinerary and booking styles load later and would
+   otherwise reset the background) */
+.App .tit,
+.App .tbk,
+.App .ds-page .ds-section--grey,
+.App .ds-page.booking-page,
+.App .ds-page.account-page {
+	background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><defs><g id='s'><rect x='-13' y='-13' width='26' height='26'/><rect x='-13' y='-13' width='26' height='26' transform='rotate(45)'/></g></defs><g fill='none' stroke='%23006233' stroke-opacity='0.06' stroke-width='1.2'><use href='%23s' x='40' y='40'/><use href='%23s' x='0' y='0'/><use href='%23s' x='80' y='0'/><use href='%23s' x='0' y='80'/><use href='%23s' x='80' y='80'/></g></svg>");
+	background-size: 80px 80px;
+	background-position: center top;
+}
+
+/* tour overview: "Included" as a list with green ticks */
+.ds-page .ti-included { margin: 30px auto 0; max-width: 720px; }
+.ds-page .ti-included-title {
+	margin: 0 0 14px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 1.7px;
+	text-transform: uppercase;
+	color: var(--charcoal);
+}
+.ds-page .ti-included ul {
+	display: grid;
+	gap: 10px 30px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+@media (min-width: 769px) {
+	.ds-page .ti-included ul { grid-template-columns: 1fr 1fr; }
+}
+.ds-page .ti-included li {
+	position: relative;
+	padding-left: 28px;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: 0.85px;
+	color: var(--charcoal);
+}
+.ds-page .ti-included li::before {
+	content: "";
+	position: absolute;
+	left: 5px;
+	top: 4px;
+	width: 6px;
+	height: 12px;
+	border: solid var(--moroccan-green);
+	border-width: 0 2.5px 2.5px 0;
+	transform: rotate(45deg);
+}

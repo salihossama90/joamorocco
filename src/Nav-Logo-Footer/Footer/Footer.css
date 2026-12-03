@@ -132,139 +132,176 @@ footer {
 }
 
 /* ══════════════════════════════
-   Homepage footer (see DESIGN.md)
+   Homepage footer: a Moroccan red field, warm white text. Brand, page links and contact in three columns; copyright
+   and legal links on one line under a hairline.
 ══════════════════════════════ */
 .footer--home {
-    background: var(--moroccan-green);
-    color: rgba(255, 255, 255, 0.72);
+    --fh-text: rgba(250, 246, 239, 0.88);
+    --fh-soft: rgba(250, 246, 239, 0.62);
+    position: relative;
+    overflow: hidden;
+    background: #861F22; /* the flag video's average red */
+    color: var(--fh-text);
     font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.85px;
 }
-/* Social icons: no bar of their own; see-through rings (43px, transparent,
-   1px rgba(255,255,255,.25)) between the contact lines and the small print */
-.fh-social {
-    margin: 0 0 25.5px;
-    padding: 0;
-    background: transparent;
+.fh-bottom { position: relative; z-index: 2; }
+.fh-brand,
+.fh-col { position: relative; z-index: 2; }
+
+.fh-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 38px;
+    max-width: 1369px;
+    margin: 0 auto;
+    padding: 60px 24px; /* the page's section spacing */
 }
+@media (min-width: 780px) {
+    .fh-body {
+        /* mirrored: brand left, the flag's star centred, Get in touch right */
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 48px;
+        padding: 60px 48px;
+    }
+}
+
+/* brand column */
+.fh-name {
+    margin: 0 0 10px;
+    font-family: "Rakkas", Georgia, serif;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    color: var(--warm-white);
+}
+.fh-small {
+    max-width: 340px;
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--fh-text);
+}
+.fh-social { margin: 0; padding: 0; background: transparent; }
 .fh-social .media-icons ul {
     display: flex;
-    justify-content: center;
-    gap: 25.5px;
+    gap: 12px;
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
 }
 .fh-social .media-icons a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(250, 246, 239, 0.4);
     border-radius: 100%;
-    background: transparent; /* see-through: blends with whatever is behind */
-    color: #fff;
-    transition: color 0.25s ease, border-color 0.25s ease;
+    background: transparent;
+    color: var(--warm-white);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* reference computed icon: 22 × 22px */
-.fh-social .media-icons svg { width: 22px; height: 22px; }
-.fh-social .media-icons a:hover { color: var(--primary-color); border-color: var(--primary-color); }
+.fh-social .media-icons svg { width: 19px; height: 19px; }
+.fh-social .media-icons a:hover { background: var(--warm-white); color: var(--moroccan-red); }
 
-/* Footer rhythm (homepage spacing steps): 60px to the address, 25.5px
-   between the blocks, 12.75px between copyright and links */
-.fh-body {
-    padding: 60px 1.5rem 25.5px;
-    max-width: var(--max-width-content);
-    margin: 0 auto;
-}
-/* reference computed address/phone lines: 14px / 21px, 0.85px, var(--stone-gray),
-   centred in an 800px column at every width (captured at 534px and 1011px) */
-.fh-contact {
-    list-style: none;
-    margin: 0 auto 25.5px;
-    max-width: 800px;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.1rem;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.85px;
-    line-height: 21px;
-    text-align: center;
-    color: rgba(250, 246, 239, 0.85); /* warm white on green */
-}
-.fh-contact span { color: rgba(250, 246, 239, 0.85); /* warm white on green */ }
-.fh-contact a {
-    color: rgba(250, 246, 239, 0.85); /* warm white on green */
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-}
-.fh-contact a:hover { color: var(--primary-color); border-color: var(--primary-color); }
-/* centred in the same 800px column as the contact lines; sizes still ours
-   until the reference values are captured */
-.fh-small {
-    margin: 0 auto;
-    max-width: 800px;
-    text-align: center;
-    font-family: inherit;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 0.95rem;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.6);
-    opacity: 1;
-}
-
-.fh-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 25.5px 1.5rem;
-    text-align: center;
-}
-/* reference computed copyright line */
-.fh-copyright {
-    font-size: 11px;
+/* link columns */
+.fh-head {
+    margin: 0 0 14px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.6px;
-    line-height: 16.5px;
+    letter-spacing: 1.7px;
     text-transform: uppercase;
-    text-align: center;
-    color: rgba(250, 246, 239, 0.85); /* warm white on green */
-    margin-bottom: 12.75px;
+    color: var(--fh-soft);
 }
-.fh-links {
+.fh-col ul {
+    display: grid;
+    gap: 9px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.fh-col a,
+.fh-links a {
+    color: var(--fh-text);
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+.fh-col a { font-size: 15px; line-height: 23px; }
+.fh-col a:hover,
+.fh-links a:hover { color: var(--warm-white); text-decoration: underline; }
+
+/* bottom line: copyright left, legal right */
+.fh-bottom {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 2.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    max-width: 1369px;
     margin: 0 auto;
-}
-/* reference computed bottom link ("Epic Tomato") */
-.fh-links a {
-    display: block;
-    padding: 6px 0.25rem; /* keeps a comfortable tap area without adding space */
-    color: rgba(250, 246, 239, 0.85); /* warm white on green */
-    text-decoration: none;
-    text-transform: uppercase;
+    padding: 20px 24px 24px;
+    border-top: 1px solid rgba(250, 246, 239, 0.22);
     font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.6px;
     line-height: 18px;
-    text-align: center;
-    transition: color 0.2s;
 }
-.fh-links a:hover { color: var(--primary-color); }
-
+.fh-copyright { color: var(--fh-soft); }
+.fh-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 @media (min-width: 780px) {
-    .fh-body { padding-left: 4rem; padding-right: 4rem; }
-    .fh-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.25rem 2.25rem;
-        max-width: none;
+    .fh-bottom { padding: 22px 48px 26px; }
+}
+/* phones: the bottom line stacks */
+@media (max-width: 779px) {
+    .fh-bottom { flex-direction: column; align-items: flex-start; }
+}
+/* tablets and desktop: copyright left, legal links centred
+   (the right is left free for the Book now / chat pair) */
+@media (min-width: 780px) {
+    .fh-bottom { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .fh-links { justify-content: center; }
+}
+@media (min-width: 780px) {
+    .fh-col--reach { text-align: right; }
+}
+/* phones: everything centred */
+@media (max-width: 779px) {
+    .fh-body { text-align: center; }
+    .fh-small { margin-left: auto; margin-right: auto; }
+    .fh-social .media-icons ul { justify-content: center; }
+    .fh-bottom { align-items: center; text-align: center; }
+    .fh-links { justify-content: center; }
+}
+
+/* ── The waving flag ──
+   The video covers the footer, centred, so the flag's star sits in the
+   middle column. Desktop: the footer's height follows the screen width, so
+   the star stays the same share of it at any size. Phones: the flag is a
+   band at the top that fades into the flag's red. */
+.fh-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    pointer-events: none;
+}
+.fh-flag { width: 27vw; }
+@media (min-width: 780px) {
+    .footer--home { min-height: 38vw; display: flex; flex-direction: column; }
+    .fh-body { flex: 1; width: 100%; }
+    .fh-bottom { width: 100%; }
+}
+@media (max-width: 779px) {
+    .fh-video {
+        bottom: auto;
+        height: 300px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+        mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
+    .fh-flag { order: -1; width: auto; height: 180px; } /* room for the star */
+    .fh-body { padding-top: 40px; }
 }

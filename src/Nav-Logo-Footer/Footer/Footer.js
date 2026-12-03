@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import SocialMediaIcons from "../SocialMediaIcons/SocialMediaIcons";
 import "./Footer.css";
@@ -14,37 +14,90 @@ const CONTACT = [
 
 const SOCIAL = ["Facebook", "Instagram", "TikTok", "YouTube"];
 
-// Homepage footer: legal links only (everything else is in the menu bar)
-const LINKS = [
+// Homepage footer: ways to reach us
+const REACH = [
+	...CONTACT,
+	{ label: "WhatsApp", href: "https://wa.me/16146017897", external: true },
+	{ label: "Free consultation", to: "/contact?topic=consultation" },
+];
+const LEGAL = [
 	{ label: "Terms & Conditions", to: "/terms" },
 	{ label: "Privacy Policy", to: "/privacy" },
 ];
 
-// Homepage footer: email and phone (JOA is fully digital — no address)
-const HOME_CONTACT = CONTACT;
-
 const year = new Date().getFullYear();
 
-// Homepage footer (DESIGN.md): social band, contact, small print, links,
-// centered copyright
+// The waving flag behind the footer (public/assets/flag.mp4, the user's clip,
+// compressed to 960×540). It only loads and plays while the footer is near
+// the screen, and stays on its still frame for reduced-motion visitors.
+function FlagVideo() {
+	const ref = useRef(null);
+	useEffect(() => {
+		const video = ref.current;
+		if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const io = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) video.play().catch(() => {});
+				else video.pause();
+			},
+			{ rootMargin: "200px 0px" }
+		);
+		io.observe(video);
+		return () => io.disconnect();
+	}, []);
+	return (
+		<video
+			ref={ref}
+			className="fh-video"
+			src="/assets/flag.mp4"
+			poster="/assets/flag-poster.jpg"
+			muted
+			loop
+			playsInline
+			preload="none"
+			aria-hidden="true"
+			tabIndex={-1}
+		/>
+	);
+}
+
+// Homepage footer: a waving Moroccan flag (its green star in the middle)
+// with the brand on the left and contact on the right; copyright and legal
+// on one line
 const HomeFooter = () => (
-	<footer className="footer--home">
+	<footer className="footer--home" data-tone="red">
+		<FlagVideo />
 		<div className="fh-body">
-			<ul className="fh-contact">
-				{HOME_CONTACT.map(({ label, href }) => (
-					<li key={label}>{href ? <a href={href}>{label}</a> : <span>{label}</span>}</li>
-				))}
-			</ul>
-			{/* between the contact lines and the small print */}
-			<div className="fh-social">
-				<SocialMediaIcons only={SOCIAL} />
+			<div className="fh-brand">
+				<p className="fh-name">JOA Morocco</p>
+				<p className="fh-small">{ABOUT}</p>
+				<div className="fh-social">
+					<SocialMediaIcons only={SOCIAL} />
+				</div>
 			</div>
-			<p className="fh-small">{ABOUT}</p>
+			{/* keeps the middle free for the flag's star */}
+			<div className="fh-flag" aria-hidden="true" />
+			<div className="fh-col fh-col--reach">
+				<p className="fh-head">Get in touch</p>
+				<ul>
+					{REACH.map(({ label, href, to, external }) => (
+						<li key={label}>
+							{to ? (
+								<Link to={to}>{label}</Link>
+							) : (
+								<a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+									{label}
+								</a>
+							)}
+						</li>
+					))}
+				</ul>
+			</div>
 		</div>
 		<div className="fh-bottom">
 			<div className="fh-copyright">© JOA Morocco {year}</div>
-			<nav className="fh-links" aria-label="Footer">
-				{LINKS.map(({ label, to }) => (
+			<nav className="fh-links" aria-label="Legal">
+				{LEGAL.map(({ label, to }) => (
 					<Link key={label} to={to}>
 						{label}
 					</Link>

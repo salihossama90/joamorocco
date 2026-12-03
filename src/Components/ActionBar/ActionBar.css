@@ -17,7 +17,7 @@
 }
 /* room at the bottom of every page so the bar never hides the footer */
 @media (max-width: 1099px) {
-	.App:has(.abar) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); background: var(--joa-blue); }
+	.App:has(.abar) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); background: #861F22; } /* matches the footer's flag red */
 }
 .abar-row {
 	display: flex;
@@ -134,6 +134,14 @@
 }
 @media (max-width: 1099px) and (prefers-reduced-motion: reduce) {
 	.abar { transition: none; }
+}
+
+/* over the red footer: Book now in Moroccan green, like the flag */
+.abar-book { transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease; }
+.abar--on-red .abar-book,
+.abar--on-red .abar-book:hover {
+	background: var(--moroccan-green);
+	box-shadow: 0 6px 24px rgba(0, 40, 20, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 /* hidden while the site menu is open */
