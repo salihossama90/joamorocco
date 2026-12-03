@@ -11,8 +11,15 @@ import "./TourItinerary.css";
 
 const range = (days) => (days.length > 1 ? `Days ${days[0]}–${days.at(-1)}` : `Day ${days[0]}`);
 
+// A day photo is a path, or { src, whole: true } to show the whole picture
+// (fitted inside the frame over a blurred copy of itself, not cropped);
+// `fill` swaps the blur for a plain colour (e.g. black for a dark photo);
+// { src, focus: "50% 75%" } fills the frame but keeps that point in view
+const photoSrc = (p) => p?.src || p;
+
 // ── Photo slider for one day: fades between photos, dots + swipe ──
-const DayPhotos = ({ images, alt }) => {
+const DayPhotos = ({ images: photos, alt }) => {
+	const images = photos.map(photoSrc);
 	const [i, setI] = useState(0);
 	const touchX = useRef(null);
 	const n = images.length;
@@ -29,15 +36,37 @@ const DayPhotos = ({ images, alt }) => {
 				if (n > 1 && Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
 			}}
 		>
-			{images.map((src, k) => (
-				<img
-					key={src}
-					src={src}
-					alt={k === i ? alt : ""}
-					loading="lazy"
-					className={k === i ? "is-active" : ""}
-				/>
-			))}
+			{photos.map((p, k) => {
+				const src = photoSrc(p);
+				const active = k === i ? "is-active" : "";
+				return p?.whole ? (
+					<div key={src} className={`tit-photo-whole ${active}`}>
+						<div
+							className="tit-photo-blur"
+							style={p.fill ? { background: p.fill, filter: "none" } : { backgroundImage: `url(${src})` }}
+							aria-hidden="true"
+						/>
+						<img
+							src={src}
+							alt={k === i ? alt : ""}
+							loading="lazy"
+							onLoad={(e) => {
+								const im = e.currentTarget;
+								im.classList.add(im.naturalWidth >= im.naturalHeight ? "is-wide" : "is-tall");
+							}}
+						/>
+					</div>
+				) : (
+					<img
+						key={src}
+						src={src}
+						alt={k === i ? alt : ""}
+						loading="lazy"
+						className={active}
+						style={p?.focus ? { objectPosition: p.focus } : undefined}
+					/>
+				);
+			})}
 			{n > 1 && (
 				<div className="tit-photo-dots">
 					{images.map((src, k) => (
@@ -180,7 +209,7 @@ const TourItinerary = ({ tourPlan, stops, tour }) => {
 											aria-controls={`tit-day-${d.day}`}
 											onClick={() => toggle(d.day)}
 										>
-											{d.images?.[0] && <img className="tit-day-thumb" src={d.images[0]} alt="" loading="lazy" />}
+											{d.images?.[0] && <img className="tit-day-thumb" src={photoSrc(d.images[0])} alt="" loading="lazy" />}
 											<span className="tit-day-toggle-text">
 												<span className="tit-day-label">Day {d.day}</span>
 												<span className="tit-day-toggle-title">{d.title}</span>

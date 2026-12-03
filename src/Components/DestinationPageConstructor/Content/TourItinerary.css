@@ -99,7 +99,7 @@
 }
 .tit .tit-day + .tit-day { margin-top: 51px; }
 @media (min-width: 769px) {
-	.tit .tit-day { grid-template-columns: 57.6% 42.4%; min-height: 480px; }
+	.tit .tit-day { grid-template-columns: 57.6% 42.4%; min-height: 300px; }
 	.tit .tit-day--flip { grid-template-columns: 42.4% 57.6%; }
 	.tit .tit-day--flip .tit-photos { order: -1; border-radius: 15px 0 0 15px; }
 }
@@ -125,6 +125,9 @@
 .tit .tit-day-text { padding: 25.5px; }
 @media (min-width: 769px) {
 	.tit .tit-day-text { padding: 36.5px 45.5px 36.5px 35px; }
+	/* the card is at least 300px tall (the photo's height): centre the text
+	   in it so any spare room splits above and below, not all at the bottom */
+	.tit .tit-day-text { display: flex; flex-direction: column; justify-content: center; }
 }
 /* reference computed ("DAY 1"; their blue → JOA orange) */
 .tit .tit-day-label {
@@ -203,6 +206,46 @@
 	transition: opacity 0.6s ease;
 }
 .tit .tit-photos img.is-active { opacity: 1; }
+/* whole-picture photos: fitted in the frame, a blurred copy fills the rest */
+.tit .tit-photo-whole {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	opacity: 0;
+	transition: opacity 0.6s ease;
+}
+.tit .tit-photo-whole.is-active { opacity: 1; }
+.tit .tit-photo-blur {
+	position: absolute;
+	inset: -30px;
+	background-position: center;
+	background-size: cover;
+	filter: blur(22px) saturate(1.1);
+	transform: scale(1.1);
+}
+.tit .tit-photos .tit-photo-whole img {
+	/* the photo at its own shape, as large as fits, centred (wide or tall) */
+	inset: auto;
+	top: 50%;
+	left: 50%;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	transform: translate(-50%, -50%);
+	object-fit: fill;
+	opacity: 1;
+}
+/* soften the edges that sit inside the frame: top and bottom for a wide
+   photo, the sides for a tall one */
+.tit .tit-photos .tit-photo-whole img.is-wide {
+	-webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+}
+.tit .tit-photos .tit-photo-whole img.is-tall {
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
 .tit .tit-photo-dots {
 	position: absolute;
 	left: 0;

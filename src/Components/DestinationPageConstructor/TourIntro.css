@@ -86,6 +86,12 @@
 @media (min-width: 1200px) {
 	.ds-page .ti-hero-title { font-size: 64px; line-height: 57.6px; letter-spacing: 3.2px; }
 }
+/* tour pages: the title in the trips band's gold, with a soft shadow so it
+   holds on the lighter parts of the photo */
+.destination-page-container .ti-hero-title {
+	color: #D8B26A;
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
 
 /* ── Social rings: the homepage hero's (DESIGN.md §7/§10) ── */
 .ds-page .ti-hero-social {

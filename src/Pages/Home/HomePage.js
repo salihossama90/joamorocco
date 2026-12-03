@@ -320,10 +320,11 @@ export const ReviewQuotes = ({ reviews }) => {
 // ════════ 5. Explore Our Trips ════════
 // Also used on converted tour pages (wrapped in `.home`), with that page's
 // own heading text; the homepage uses the defaults.
+// Same heading and intro on the homepage and at the foot of the other pages
 export const Explore = ({
-	title = "Explore Our Trips",
+	title = "Choose Your Morocco",
 	subtitle = "Three ways to travel, entirely private",
-	intro,
+	intro = "From the golden dunes of the Sahara to the blue streets of Chefchaouen — two carefully crafted private tours, or a custom journey designed around you. Every trip is reserved exclusively for you and your group.",
 }) => {
 	const trackRef = useRef(null);
 	const [edges, setEdges] = useState({ atStart: true, atEnd: false });
@@ -354,7 +355,7 @@ export const Explore = ({
 	const fits = edges.atStart && edges.atEnd;
 
 	return (
-		<section className="home-explore" id="explore-trips">
+		<section className="home-explore" id="explore-trips" data-tone="light">
 			{/* the homepage's short title stays on one line; longer ones may wrap */}
 			<div className={`home-explore-head${title.length > 18 ? " home-explore-head--wrap" : ""}`}>
 				<h2 className="home-section-title">{title}</h2>

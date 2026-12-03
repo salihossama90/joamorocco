@@ -32,7 +32,7 @@ const tourPlan = [
 	},
 	{
 		day: 3,
-		images: [px(34187460), px(30757346), px(9726809)],
+		images: [px(34187460)],
 		title: "Fes → Ifrane → Merzouga (Sahara Gateway)",
 		description: "Cross the Middle Atlas and ride a camel into the great dunes by sunset.",
 		activities: [
@@ -49,7 +49,7 @@ const tourPlan = [
 	},
 	{
 		day: 4,
-		images: [px(30710164), px(30757368), px(30158465)],
+		images: [px(30710164)],
 		title: "Sahara Desert Experience — Horse Riding Day",
 		description: "A full day in the dunes on horseback and by 4x4, among the nomad families.",
 		activities: [
@@ -63,7 +63,7 @@ const tourPlan = [
 	},
 	{
 		day: 5,
-		images: [px(28829635), px(35976808), px(998639)],
+		images: [px(28829635)],
 		title: "Merzouga → Aït Benhaddou → Marrakech (Scenic Journey Day)",
 		description: "A long, beautiful drive from the dunes to the Red City, by way of the earthen ksar of a hundred films.",
 		activities: [
@@ -77,7 +77,7 @@ const tourPlan = [
 	},
 	{
 		day: 6,
-		images: [px(15360680), px(31576064), px(36599126)],
+		images: [px(15360680)],
 		title: "Marrakech — Cultural Experience",
 		description: "Palaces, souks, and the greatest square in North Africa.",
 		activities: [
@@ -91,7 +91,7 @@ const tourPlan = [
 	},
 	{
 		day: 7,
-		images: [px(25791913), px(32013503), px(29038454)],
+		images: [px(25791913)],
 		title: "Marrakech — Cultural & Leisure Experience",
 		description: "Drift in a hot-air balloon as the sky turns gold, then a slower day of gardens, cooking, and a traditional hammam.",
 		activities: [

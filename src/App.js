@@ -48,13 +48,9 @@ function App() {
 				</div>
 				<Outlet />
 				{showTrips && (
-					<div className="home home--band" data-tone="light">
-						{/* Same trips section as the homepage, with this page's own heading */}
-						<Explore
-							title="Choose Your Morocco"
-							subtitle="Three ways to travel, entirely private"
-							intro="From the golden dunes of the Sahara to the blue streets of Chefchaouen — two carefully crafted private tours, or a custom journey designed around you. Every trip is reserved exclusively for you and your group."
-						/>
+					<div className="home home--band">
+						{/* Same trips section as the homepage */}
+						<Explore />
 					</div>
 				)}
 				<Footer variant="home" />

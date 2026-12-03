@@ -872,15 +872,15 @@
 .home-trip-body { z-index: 2; pointer-events: none; }
 .home-trip-body a { pointer-events: auto; }
 
-/* ── "Choose Your Morocco" band at the foot of the other pages: a warm
-   Moroccan gold with charcoal text, between the sand above and the red flag
-   footer (the homepage's own trips section stays charcoal) ── */
-.home--band .home-explore { background: linear-gradient(180deg, #D8B26A 0%, #CFA65C 55%, #C49A50 100%); color: var(--charcoal); }
-.home--band .home-section-title,
-.home--band .home-subtitle,
-.home--band .home-explore-intro { color: var(--charcoal); }
+/* ── The trips section (homepage "Explore", and "Choose Your Morocco" at the
+   foot of the other pages): a warm Moroccan gold with charcoal text, just
+   above the red flag footer ── */
+.home .home-explore { background: linear-gradient(180deg, #D8B26A 0%, #CFA65C 55%, #C49A50 100%); color: var(--charcoal); }
+.home .home-explore .home-section-title,
+.home .home-explore .home-subtitle,
+.home .home-explore-intro { color: var(--moroccan-green); }
 /* below 1024px the arrows sit on the band, not over the photos */
 @media (max-width: 1023px) {
-	.home--band .home-round-arrow { color: var(--charcoal); border-color: rgba(58, 58, 60, 0.45); }
-	.home--band .home-round-arrow:hover { background: rgba(58, 58, 60, 0.1); }
+	.home .home-explore .home-round-arrow { color: var(--charcoal); border-color: rgba(58, 58, 60, 0.45); }
+	.home .home-explore .home-round-arrow:hover { background: rgba(58, 58, 60, 0.1); }
 }

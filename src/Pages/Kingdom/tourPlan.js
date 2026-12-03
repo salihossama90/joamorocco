@@ -5,7 +5,7 @@ const px = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jp
 const tourPlan = [
 	{
 		day: 1,
-		images: [px(2404046)],
+		images: ["/assets/days/kingdom-1-casablanca.jpg"],
 		title: "Arrival in Casablanca",
 		description: "Land in Morocco's largest city and begin at its most iconic landmark on the Atlantic.",
 		activities: [
@@ -18,7 +18,7 @@ const tourPlan = [
 	},
 	{
 		day: 2,
-		images: [px(15360680), px(31576064), px(36599126)],
+		images: ["/assets/days/kingdom-2-marrakech.jpg"],
 		title: "Casablanca → Marrakech — Imperial Introduction",
 		description: "Drive south to the Red City and dive straight into its storied medina.",
 		activities: [
@@ -33,14 +33,13 @@ const tourPlan = [
 	},
 	{
 		day: 3,
-		images: [px(25791913), px(32013503), px(29038454)],
+		images: [{ src: "/assets/days/kingdom-3-jardin-secret.jpg", focus: "50% 70%" }],
 		title: "Marrakech — Cultural Experience",
-		description: "Rise before dawn for a hot-air balloon over the waking countryside, then a slower day of gardens, cooking, and a traditional Berber welcome.",
+		description: "Rise before dawn for a hot-air balloon over the waking countryside, then a slower day of gardens, cooking, and a traditional hammam.",
 		activities: [
 			"Hot-air balloon flight at sunrise",
 			"Visit the Majorelle Garden",
 			"Moroccan cooking class",
-			"Traditional Berber family lunch",
 			"Hammam & spa experience",
 			"Free evening",
 			"Overnight in Marrakech",
@@ -48,7 +47,7 @@ const tourPlan = [
 	},
 	{
 		day: 4,
-		images: [px(5541277)],
+		images: ["/assets/days/kingdom-4-ait-ben-haddou-kasbah.jpg"],
 		title: "Marrakech → Ait Ben Haddou → Todgha Gorge",
 		description: "Cross the High Atlas to a legendary ksar, then continue to a dramatic canyon.",
 		activities: [
@@ -60,7 +59,7 @@ const tourPlan = [
 	},
 	{
 		day: 5,
-		images: [px(34187460), px(30757346), px(30757368)],
+		images: [{ src: "/assets/days/kingdom-5-camp-moon.jpg", focus: "50% 62%" }],
 		title: "Todgha Gorge → Merzouga (Sahara Desert)",
 		description: "Reach the great dunes of Erg Chebbi and ride into the sand at sunset.",
 		activities: [
@@ -75,20 +74,20 @@ const tourPlan = [
 	},
 	{
 		day: 6,
-		images: [px(30710164), px(9726809), px(30158465)],
+		images: [{ src: "/assets/days/kingdom-6-quads.jpg", focus: "50% 62%" }],
 		title: "Sahara Desert Experience",
 		description: "A full day in the dunes by 4x4, among the nomad families.",
 		activities: [
 			"Sunrise over the dunes",
 			"4x4 desert exploration tour",
 			"Visit nomad families",
-			"Optional sandboarding",
+			"Quad biking in the desert",
 			"Second night in the luxury desert camp",
 		],
 	},
 	{
 		day: 7,
-		images: [px(998639), px(35976808)],
+		images: [{ src: "/assets/days/kingdom-7-ifrane.jpg", whole: true }],
 		title: "Merzouga → Fes",
 		description: "A scenic drive north through the Middle Atlas and its cedar forests.",
 		activities: [
@@ -103,7 +102,7 @@ const tourPlan = [
 	},
 	{
 		day: 8,
-		images: [px(30283794)],
+		images: ["/assets/days/kingdom-8-fes.jpg"],
 		title: "Fes — Imperial City Experience",
 		description: "A full day inside the world's largest living medieval medina.",
 		activities: [
@@ -117,7 +116,7 @@ const tourPlan = [
 	},
 	{
 		day: 9,
-		images: [px(210478), px(5472522)],
+		images: [{ src: "/assets/days/kingdom-9-chefchaouen-evening.jpg", focus: "62% 50%" }],
 		title: "Fes → Chefchaouen",
 		description: "Travel into the Rif Mountains to the town painted entirely in blue.",
 		activities: [
@@ -131,7 +130,7 @@ const tourPlan = [
 	},
 	{
 		day: 10,
-		images: [px(13142301)],
+		images: [{ src: "/assets/days/kingdom-10-hercules-caves-2.jpg", whole: true, fill: "#0b0a08" }],
 		title: "Chefchaouen → Tangier — Coastal Finale",
 		description: "Descend to the coast where two seas meet, and end the day by the Atlantic.",
 		activities: [
@@ -145,7 +144,7 @@ const tourPlan = [
 	},
 	{
 		day: 11,
-		images: [px(13142301)],
+		images: [{ src: "/assets/days/kingdom-11-tangier-port.jpg", focus: "50% 55%" }],
 		title: "Tangier — Departure",
 		description: "A final Moroccan morning above the Strait of Gibraltar before you fly home.",
 		activities: [
@@ -168,7 +167,7 @@ export const stops = [
 	{
 		place: "Marrakech",
 		days: [2, 3],
-		intro: "The Red City: palaces, gardens and a medina that hums from morning to midnight. One day for the imperial landmarks and the souks, then a sunrise balloon flight and a slower day of gardens, a cooking class and a Berber welcome.",
+		intro: "The Red City: palaces, gardens and a medina that hums from morning to midnight. One day for the imperial landmarks and the souks, then a sunrise balloon flight and a slower day of gardens, a cooking class and a hammam.",
 		map: [{ name: "Marrakech", lat: 31.63, lon: -7.99, label: "left" }],
 	},
 	{
@@ -183,7 +182,7 @@ export const stops = [
 	{
 		place: "The Sahara",
 		days: [5, 6],
-		intro: "The great dunes of Erg Chebbi at Merzouga. Two nights in a luxury desert camp, with camels at sunset, sunrise over the dunes and the nomad families who call the sands home.",
+		intro: "The great dunes of Erg Chebbi at Merzouga. Ride in by camel as the sun goes down, wake to first light over the sand, and spend a full day exploring by 4x4 and quad among the nomad families who call the desert home — with two nights in a luxury camp in between.",
 		map: [{ name: "Merzouga", lat: 31.08, lon: -4.01, label: "below" }],
 	},
 	{

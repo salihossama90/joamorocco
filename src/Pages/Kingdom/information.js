@@ -5,9 +5,9 @@ const information = {
 	destination: "Casablanca → Tangier — the full Kingdom, coast to Sahara to the blue north",
 	description: [
 		"Eleven days and ten nights — the whole of Morocco in one private journey, from the Atlantic coast to the golden Sahara to the blue streets of the north.",
-		"At dusk, step into Jemaa el-Fnaa as Marrakech's great square erupts into drummers, storytellers and fragrant smoke. Rise before dawn and float in a hot-air balloon over the waking countryside. Roll up your sleeves for a Moroccan cooking class — tagines, fresh bread, and spices you will taste in your dreams. Then cross the High Atlas to Aït Benhaddou, the earthen ksar of a hundred films.",
-		"Then, the desert. Ride camels across the dunes of Erg Chebbi as the sun melts into the sand, and spend your nights in a luxury camp — a fire crackling in the circle, and above you, more stars than you have ever seen.",
-		"Wander the ancient Medina of Fes, a living labyrinth of tanneries, madrasas and artisans. End in the blue city of Chefchaouen, where every street is washed in a different shade of blue.",
+		"At dusk, step into Jemaa el-Fnaa as Marrakech's great square erupts into drummers, storytellers and fragrant smoke. Rise before dawn and float in a hot-air balloon over the waking countryside. Roll up your sleeves for a Moroccan cooking class — slow-cooked tagines, freshly baked bread, and the spice blends Moroccan families pass down for generations. Then cross the High Atlas to Aït Benhaddou, the earthen ksar of a hundred films and a UNESCO World Heritage Site — a fortified village of red earth rising from the riverbank, where the old caravans once rested on their way from the Sahara.",
+		"Beyond the mountains, the Sahara awaits. Ride camels across the dunes of Erg Chebbi as the sun melts into the sand, and spend your nights in a luxury camp — a fire crackling in the circle, and the Milky Way spread across a sky with no city lights for hundreds of miles.",
+		"Wander the ancient Medina of Fes, a living labyrinth of tanneries, madrasas and artisans. Then rise into the Rif Mountains to the famous Blue City of Chefchaouen, where every street is washed in a different shade of blue — one of the most photographed places on earth, and even more beautiful in person.",
 		"Eleven days that will stay with you for life — completely private, led by local guides, with no tourist traps and no commission stops. Just Morocco, the way it was meant to be felt.",
 	],
 	departure: "Casablanca — airport or hotel pickup on day one.",
