@@ -401,6 +401,14 @@
 @media (min-width: 768px) {
 	.home-about { padding: 60px 0 90px; }
 }
+/* Same space above the title as below Get in Touch (48px on phones, 60px
+   from 768px); the button stays with the copy, a little closer to it */
+.home-about { padding-top: 48px; padding-bottom: 48px; }
+.home-about .hbtn { margin-top: 30px; }
+@media (min-width: 768px) {
+	.home-about { padding-top: 60px; padding-bottom: 60px; }
+	.home-about .hbtn { margin-top: 34px; }
+}
 
 /* ════════ 4. Reviews ════════ */
 /* 60px below the dots: the reference `.section` padding, same as the space
@@ -836,8 +844,8 @@
 .home .home-about::after {
 	content: "";
 	position: absolute;
-	width: 400px;
-	height: 400px;
+	width: 300px;
+	height: 300px;
 	background: url("/assets/zellige-corner.svg") top left / contain no-repeat;
 	opacity: 0.85;
 	pointer-events: none;
@@ -846,9 +854,9 @@
 .home .home-about .home-col { position: relative; z-index: 1; }
 /* tablets: smaller, so the tiles stay in the margins */
 @media (max-width: 1099px) {
-	.home .home-about::after { width: 220px; height: 220px; opacity: 0.6; }
+	.home .home-about::after { width: 170px; height: 170px; opacity: 0.6; }
 }
 /* phones: the text fills the width, so just a light touch in the corner */
 @media (max-width: 779px) {
-	.home .home-about::after { width: 150px; height: 150px; opacity: 0.45; }
+	.home .home-about::after { width: 110px; height: 110px; opacity: 0.45; }
 }
