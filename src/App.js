@@ -17,7 +17,7 @@ import "./Components/Design/Typography.css";
 const TITLES = {
 	"/": "JOA Morocco — Private Guided Tours of Morocco",
 	"/kingdom-of-morocco": "The Kingdom of Morocco Tour · 11 Days Private | JOA Morocco",
-	"/desert": "Sahara Dreams · 8-Day Private Desert Tour | JOA Morocco",
+	"/desert": "Sahara Dreams · 9-Day Private Desert Tour | JOA Morocco",
 	"/book": "Book Your Private Tour | JOA Morocco",
 	"/about": "About Us | JOA Morocco",
 	"/experiences": "Experiences in Morocco | JOA Morocco",

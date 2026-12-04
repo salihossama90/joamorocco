@@ -62,9 +62,9 @@ export const TOURS = {
     priceRange: priceRange(TOUR_PRICING.desert),
     tiers: tierRows(TOUR_PRICING.desert),
     subTitle: "From Imperial Cities to the Golden Dunes",
-    tagline: "8 days from Fes to the Sahara to Marrakech",
+    tagline: "9 days from Fes to the Sahara to Marrakech",
     description:
-      "Eight days from Casablanca through the ancient medina of Fes, over the Middle Atlas, into the golden dunes of Erg Chebbi — then two full days in Marrakech to finish.",
+      "Nine days from Casablanca through the ancient medina of Fes, over the Middle Atlas, into the golden dunes of Erg Chebbi — then two full days in Marrakech to finish.",
     highlights: [
       "Two nights in a luxury desert camp",
       "Aït Benhaddou",

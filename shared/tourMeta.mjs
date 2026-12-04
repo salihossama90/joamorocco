@@ -6,7 +6,7 @@ export const MAX_TRAVELERS = 7; // Mercedes-Benz Vito comfortable capacity
 
 export const TOUR_META = {
   kingdom: { days: 11, name: "The Kingdom of Morocco Tour" },
-  desert: { days: 8, name: "Sahara Dreams" },
+  desert: { days: 9, name: "Sahara Dreams" },
 };
 
 export const VALID_TOURS = Object.keys(TOUR_META);

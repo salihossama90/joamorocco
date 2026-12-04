@@ -10,7 +10,7 @@ Travelers (couples, families, small friend groups of 2 to 7) planning a once-in-
 
 ## Product Purpose
 
-JOA Morocco sells two completely private multi-day tours (The Kingdom of Morocco Tour, 11 days; Sahara Dreams, 8 days). One group at a time, one Mercedes Vito, a shared availability calendar. The site must do what a brochure cannot: make the visitor feel the journey (light, texture, distance) and then let them book it end-to-end with a real calendar, tiered pricing, and confirmation. Success = a visitor on a phone reaches "You're booked!" without ever feeling like they used a booking machine.
+JOA Morocco sells two completely private multi-day tours (The Kingdom of Morocco Tour, 11 days; Sahara Dreams, 9 days). One group at a time, one Mercedes Vito, a shared availability calendar. The site must do what a brochure cannot: make the visitor feel the journey (light, texture, distance) and then let them book it end-to-end with a real calendar, tiered pricing, and confirmation. Success = a visitor on a phone reaches "You're booked!" without ever feeling like they used a booking machine.
 
 ## Brand Personality
 
