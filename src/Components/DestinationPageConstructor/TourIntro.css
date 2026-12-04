@@ -47,8 +47,9 @@
 	padding: 85.5px var(--ds-pad) 110px; /* clear of the social rings */
 }
 @media (max-width: 1099px) {
-	/* phones and tablets: also clear of the Book now bar */
-	.ds-page .ti-hero-text { padding-bottom: 175px; }
+	/* phones and tablets: the Book now bar waits below the photo (as on the
+	   homepage), so the title only clears the social rings */
+	.ds-page .ti-hero-text { padding-bottom: 104px; }
 }
 /* reference computed ("FRANCE & SPAIN"); same as the homepage hero eyebrow */
 .ds-page .ti-hero-country {
@@ -125,9 +126,9 @@
 }
 .ds-page .ti-hero-social .media-icons svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 .ds-page .ti-hero-social .media-icons a:hover { color: var(--primary-color); border-color: var(--primary-color); }
-/* phones and tablets: clear of the Book now / chat bar */
+/* phones and tablets: near the foot of the photo, like the homepage */
 @media (max-width: 1099px) {
-	.ds-page .ti-hero-social { bottom: 100px; }
+	.ds-page .ti-hero-social { bottom: 32px; }
 }
 @media (max-height: 600px) {
 	.ds-page .ti-hero-social { display: none; }

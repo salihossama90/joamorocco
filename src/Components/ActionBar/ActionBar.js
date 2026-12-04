@@ -39,18 +39,23 @@ export default function ActionBar() {
 		};
 	}, [open]);
 
-	// Homepage: the bar waits below the video and slides up once the white
-	// "Jewel Of Africa" section is in view (phones and tablets; see the CSS).
+	// Homepage and tour pages: the bar waits below the video / photo and slides
+	// up once the first white section ("Jewel Of Africa", the tour overview) is
+	// in view (phones and tablets; see the CSS).
 	// Every page: over the red footer the Book now button turns green
-	const [belowHero, setBelowHero] = useState(pathname !== "/");
+	const heroPage = pathname === "/" || !!tour;
+	const [belowHero, setBelowHero] = useState(!heroPage);
 	const [overFooter, setOverFooter] = useState(false);
 	useEffect(() => {
 		let frame = 0;
 		const check = () => {
 			frame = 0;
-			if (pathname === "/") {
-				const about = document.querySelector(".home-about");
-				setBelowHero(!!about && about.getBoundingClientRect().top < window.innerHeight - 120);
+			if (heroPage) {
+				// tour photos stop short of the screen's foot, so their overview
+				// counts as reached once it's well up the screen
+				const first = document.querySelector(pathname === "/" ? ".home-about" : ".ti-overview");
+				const line = pathname === "/" ? window.innerHeight - 120 : window.innerHeight * 0.6;
+				setBelowHero(!!first && first.getBoundingClientRect().top < line);
 			} else setBelowHero(true);
 			const footer = document.querySelector(".footer--home");
 			setOverFooter(!!footer && footer.getBoundingClientRect().top < window.innerHeight - 45);
@@ -64,7 +69,7 @@ export default function ActionBar() {
 			window.removeEventListener("scroll", onScroll);
 			window.removeEventListener("resize", onScroll);
 		};
-	}, [pathname]);
+	}, [pathname, heroPage]);
 	useEffect(() => {
 		if (!belowHero) setOpen(false);
 	}, [belowHero]);
