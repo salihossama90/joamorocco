@@ -5,7 +5,7 @@ export const EFFECTIVE_DATE = "28 September 2026";
 
 const CONTACT = [
 	"JOA",
-	"Email: joamorocco@gmail.com",
+	"Email: contact@joamorocco.com",
 	"Website: joamorocco.com",
 	"Phone: +1 614-601-7897",
 	// JOA is fully digital: no street address

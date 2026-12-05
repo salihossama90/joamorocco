@@ -11,7 +11,7 @@ const FormHeading = () => {
 			<ul className="contact-info-rows">
 				<li>
 					<span className="contact-info-label">Email</span>
-					<a href="mailto:joamorocco@gmail.com">joamorocco@gmail.com</a>
+					<a href="mailto:contact@joamorocco.com">contact@joamorocco.com</a>
 				</li>
 				<li>
 					<span className="contact-info-label">Phone</span>

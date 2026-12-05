@@ -82,7 +82,7 @@ const FormInputs = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		if (!emailReady) {
-			toast.error("Messaging isn't configured yet. Please email us directly at joamorocco@gmail.com.");
+			toast.error("Messaging isn't configured yet. Please email us directly at contact@joamorocco.com.");
 			return;
 		}
 		setBusy(true);

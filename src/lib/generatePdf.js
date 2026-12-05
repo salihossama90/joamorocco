@@ -151,7 +151,7 @@ export function downloadBookingPdf(booking) {
 		doc.setFont("helvetica", "normal");
 		doc.setFontSize(9);
 		doc.setTextColor(...GRAY);
-		doc.text("JOA Morocco  ·  hello@joamorocco.com  ·  Keep this confirmation for your records", M, H - 28);
+		doc.text("JOA Morocco  ·  contact@joamorocco.com  ·  Keep this confirmation for your records", M, H - 28);
 		doc.text(`Page ${p} of ${pages}`, W - M, H - 28, { align: "right" });
 	}
 

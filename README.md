@@ -110,4 +110,4 @@ Deploy by pushing to the connected Netlify site; `netlify.toml` supplies the bui
 
 ## Contact
 
-**JOA Morocco** · hello@joamorocco.com · Marrakech, Morocco
+**JOA Morocco** · contact@joamorocco.com · Marrakech, Morocco

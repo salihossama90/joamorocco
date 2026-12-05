@@ -7,7 +7,7 @@ const ABOUT =
 	"Private Morocco tours, led by local guides. The best of Morocco — experienced the way it was meant to be.";
 
 const CONTACT = [
-	{ label: "joamorocco@gmail.com", href: "mailto:joamorocco@gmail.com" },
+	{ label: "contact@joamorocco.com", href: "mailto:contact@joamorocco.com" },
 	{ label: "+1 614-601-7897", href: "tel:+16146017897" },
 	// fully digital business: no street address
 ];
