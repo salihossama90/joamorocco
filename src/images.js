@@ -5,8 +5,8 @@ const DesertVideo = "/assets/ShowCase_Hands_Holding_Desert_Sand.mp4";
 const CustomVideo = "/assets/ShowCase_Blue_Alley_In_Chefchaouen_uhd.mp4";
 
 const Images = {
-  KingdomHero: "/assets/moroccan-odysey-hero.webp",
-  DesertHero: "/assets/desert-show-case.webp",
+  KingdomHero: "/assets/kingdom-hero-hassan.webp",
+  DesertHero: "/assets/desert-hero.webp",
   CustomHero: "/assets/blue-alley.webp",
 };
 

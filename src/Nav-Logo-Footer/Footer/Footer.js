@@ -12,7 +12,7 @@ const CONTACT = [
 	// fully digital business: no street address
 ];
 
-const SOCIAL = ["Facebook", "Instagram", "TikTok", "YouTube"];
+const SOCIAL = ["Facebook", "Instagram", "TikTok", "YouTube", "WhatsApp"];
 
 const LEGAL = [
 	{ label: "Terms & Conditions", to: "/terms" },

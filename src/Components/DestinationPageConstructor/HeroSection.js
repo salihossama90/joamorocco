@@ -68,7 +68,7 @@ const HeroSection = ({ gallery }) => {
 
 			<div className="hero-gallery-footer">
 				<div className="hero-social">
-					<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube"]} />
+					<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube", "WhatsApp"]} />
 				</div>
 				<div className="hero-gallery-dots">
 					{gallery.map((item, i) => (

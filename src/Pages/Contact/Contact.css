@@ -105,3 +105,7 @@
 }
 .ds-page.contact-page .ti-hero-country { font-weight: 700; }
 .ds-page.contact-page .ti-hero-sub { margin-top: 12.75px; }
+
+/* "Get in touch" / "Reach us directly": Moroccan green, like the tour
+   pages' labels (blue stays for things you click) */
+.ds-page.contact-page .ds-label { color: var(--moroccan-green); }

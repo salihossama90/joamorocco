@@ -96,7 +96,6 @@ export default function Navbar({ home = false }) {
 			<div className={`nav-links ${isOpen ? "open" : ""}`} id="site-menu">
 				<ul>
 					<li><Link to="/" onClick={close}>Tours</Link></li>
-					<li><Link to="/experiences" onClick={close}>Experiences</Link></li>
 					<li><Link to="/about" onClick={close}>About</Link></li>
 					<li><Link to="/contact" onClick={close}>Contact</Link></li>
 					<li><Link to="/book" onClick={close}>Book</Link></li>

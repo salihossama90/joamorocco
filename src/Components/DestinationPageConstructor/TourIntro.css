@@ -87,9 +87,10 @@
 @media (min-width: 1200px) {
 	.ds-page .ti-hero-title { font-size: 64px; line-height: 57.6px; letter-spacing: 3.2px; }
 }
-/* tour pages: the title in the trips band's gold, with a soft shadow so it
-   holds on the lighter parts of the photo */
-.destination-page-container .ti-hero-title {
+/* tour pages and Contact / Plan your trip: the title in the trips band's
+   gold, with a soft shadow so it holds on the lighter parts of the photo */
+.destination-page-container .ti-hero-title,
+.contact-page .ti-hero-title {
 	color: #D8B26A;
 	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
@@ -235,3 +236,53 @@
 }
 /* reference computed ("(based on 2 ppl sharing)") */
 .ds-page .ti-facts dd.ti-note { font-size: 14px; line-height: 21px; }
+
+/* ── Framed hero (Plan your trip): the tall door photo whole and centred,
+   a blurred, brightened copy filling the sides ── */
+/* warm white walls with the user's zellige, faint, behind the doorway */
+.ds-page .ti-hero--frame {
+	overflow: hidden;
+	background-color: #EDE8E0;
+}
+.ds-page .ti-hero--frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("/assets/zellige-tile.webp") center top / 380px auto repeat;
+	opacity: 0.06;
+	pointer-events: none;
+}
+.ds-page .ti-hero-blur {
+	position: absolute;
+	inset: -60px;
+	background-position: center;
+	background-size: cover;
+	filter: blur(38px) brightness(1.05) saturate(0.9);
+}
+.ds-page .ti-hero-frame {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	height: 100%;
+	width: auto;
+	transform: translateX(-50%);
+	/* the photo's white plaster melts into the warm white beside it */
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+@media (min-width: 769px) {
+	.ds-page .ti-hero-blur { display: none; }
+}
+/* a lighter shade than the photo heroes: the door is dark already */
+.ds-page .ti-hero--frame .ti-hero-scrim {
+	background:
+		linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0) 58%);
+}
+/* phones: the door fills the width, cropped a little at top and bottom */
+@media (max-width: 768px) {
+	.ds-page .ti-hero-frame { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; -webkit-mask-image: none; mask-image: none; }
+}
+/* Sahara Dreams on phones: keep the hand and falling sand in the frame */
+@media (max-width: 768px) {
+	.theme-desert .ti-hero { background-position: 38% center; }
+}

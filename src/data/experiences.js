@@ -1,4 +1,4 @@
-// JOA experiences: the Experiences page and the trip builder read this list.
+// JOA experiences: the trip builder reads this list (the Experiences page was removed).
 // `image` is optional — without one the card shows a sand panel until a
 // photo is chosen. Photos are from the site's tour galleries (Pexels).
 const BASE = "?auto=compress&cs=tinysrgb&w=1200";

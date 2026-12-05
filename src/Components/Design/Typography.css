@@ -4,7 +4,7 @@
    --ds-sans / --home-sans fonts). Rakkas is wide, so display titles use 1px
    letter spacing (sizes and line heights unchanged).
 ══════════════════════════════════════════════ */
-.ds-page :is(.ds-heading, .ds-title, .ti-title, .tit-day-title, .tour-contact-title, .book-cta-inner h3, .content-heading, .modal-head h3, .exp-card h3),
+.ds-page :is(.ds-heading, .ds-title, .ti-title, .tit-day-title, .tour-contact-title, .book-cta-inner h3, .content-heading, .modal-head h3),
 .ds-page.legal-page h2,
 .ds-page.booking-page h3,
 .ds-page.account-page h3,

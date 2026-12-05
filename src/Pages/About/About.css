@@ -38,4 +38,19 @@
 	text-transform: uppercase;
 	color: var(--charcoal);
 }
-.ds-page.about-page .about-sign { font-style: italic; text-align: center; }
+
+/* the user's zellige, very faint behind the story (as on Plan your trip),
+   fading out toward the top and bottom of the section */
+.ds-page.about-page .about-story { position: relative; }
+.ds-page.about-page .about-story::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: url("/assets/zellige-tile.webp") center top / 380px auto repeat;
+	opacity: 0.06;
+	-webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+	mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+	pointer-events: none;
+}
+.ds-page.about-page .about-col { position: relative; z-index: 1; }

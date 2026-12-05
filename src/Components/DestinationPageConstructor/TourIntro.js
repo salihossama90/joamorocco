@@ -7,8 +7,21 @@ import "./TourIntro.css";
 // at the bottom, as on the homepage hero), then a centred overview and
 // three key facts (When / Price / How long).
 
-export const TourImageHero = ({ image, country, title, subtitle }) => (
-	<section className="ti-hero" style={{ backgroundImage: `url("${image}")` }}>
+// `frame`: a tall photo shown whole in the middle of the hero, over a soft,
+// blurred copy of itself that fills the sides
+export const TourImageHero = ({ image, position, frame, country, title, subtitle }) => (
+	<section
+		className={`ti-hero${frame ? " ti-hero--frame" : ""}`}
+		// light walls at the top: the menu switches to its dark text
+		data-tone={frame ? "light" : undefined}
+		style={frame ? undefined : { backgroundImage: `url("${image}")`, backgroundPosition: position }}
+	>
+		{frame && (
+			<>
+				<div className="ti-hero-blur" style={{ backgroundImage: `url("${frame}")` }} aria-hidden="true" />
+				<img className="ti-hero-frame" src={frame} alt="" aria-hidden="true" />
+			</>
+		)}
 		<div className="ti-hero-scrim" aria-hidden="true" />
 		<div className="ti-hero-text">
 			{country && <p className="ti-hero-country">{country}</p>}
@@ -16,7 +29,7 @@ export const TourImageHero = ({ image, country, title, subtitle }) => (
 			<p className="ti-hero-sub">{subtitle}</p>
 		</div>
 		<div className="ti-hero-social">
-			<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube"]} />
+			<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube", "WhatsApp"]} />
 		</div>
 	</section>
 );

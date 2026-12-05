@@ -7,7 +7,6 @@ import App from "./App";
 import HomePage from "./Pages/Home/HomePage";
 import AboutPage from "./Pages/About/AboutPage";
 import ContactPage from "./Pages/Contact/Contact";
-import ExperiencesPage from "./Pages/Experiences/ExperiencesPage";
 
 import KingdomPage from "./Pages/Kingdom/Kingdom";
 import DesertPage from "./Pages/Desert/DesertPage";
@@ -23,7 +22,7 @@ const router = createBrowserRouter([
 			{ index: true, element: <HomePage /> },
 			{ path: "about", element: <AboutPage /> },
 			{ path: "contact", element: <ContactPage /> },
-			{ path: "experiences", element: <ExperiencesPage /> },
+			{ path: "experiences", element: <Navigate to="/" replace /> },
 
 			{ path: "kingdom-of-morocco", element: <KingdomPage /> },
 			{ path: "desert", element: <DesertPage /> },

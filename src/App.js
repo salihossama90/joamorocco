@@ -20,7 +20,6 @@ const TITLES = {
 	"/desert": "Sahara Dreams · 9-Day Private Desert Tour | JOA Morocco",
 	"/book": "Book Your Private Tour | JOA Morocco",
 	"/about": "About Us | JOA Morocco",
-	"/experiences": "Experiences in Morocco | JOA Morocco",
 	"/contact": "Contact | JOA Morocco",
 	"/find-booking": "Find Your Booking | JOA Morocco",
 	"/terms": "Terms & Conditions | JOA Morocco",
@@ -28,15 +27,17 @@ const TITLES = {
 };
 
 function App() {
-	const pathname = useLocation().pathname;
+	const { pathname, search } = useLocation();
 	// Every page uses the homepage design system (DESIGN.md): its header and
 	// footer. The trips band closes the tour, About and Contact pages; the
 	// booking, lookup and legal pages end straight at the footer.
-	const showTrips = ["/kingdom-of-morocco", "/desert", "/about", "/contact", "/experiences"].includes(pathname);
+	const showTrips = ["/kingdom-of-morocco", "/desert", "/about", "/contact"].includes(pathname);
 
 	useEffect(() => {
-		document.title = TITLES[pathname] || TITLES["/"];
-	}, [pathname]);
+		// Contact opened from "Plan My Trip" or "Free consultation" reads as the planning page
+		const planning = pathname === "/contact" && ["custom", "consultation"].includes(new URLSearchParams(search).get("topic"));
+		document.title = planning ? "Plan Your Trip | JOA Morocco" : TITLES[pathname] || TITLES["/"];
+	}, [pathname, search]);
 
 	return (
 		<ToastProvider>

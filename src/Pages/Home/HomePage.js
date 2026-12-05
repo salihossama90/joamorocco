@@ -189,7 +189,7 @@ const Hero = () => {
 			</div>
 			{/* social icons as frosted bubbles, like the footer */}
 			<div className="home-hero-social">
-				<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube"]} />
+				<SocialMediaIcons only={["Facebook", "Instagram", "TikTok", "YouTube", "WhatsApp"]} />
 			</div>
 			<div className="home-hero-arrows">
 				<button type="button" className="home-hero-arrow" onClick={() => go(-1)} aria-label="Previous trip">
