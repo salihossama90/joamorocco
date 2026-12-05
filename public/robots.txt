@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://joamorocco2.netlify.app/sitemap.xml
+Sitemap: https://joamorocco.com/sitemap.xml

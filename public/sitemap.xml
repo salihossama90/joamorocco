@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://joamorocco2.netlify.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/kingdom-of-morocco</loc><priority>0.9</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/desert</loc><priority>0.9</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/book</loc><priority>0.8</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/about</loc><priority>0.6</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/contact</loc><priority>0.6</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/find-booking</loc><priority>0.3</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/terms</loc><priority>0.2</priority></url>
-  <url><loc>https://joamorocco2.netlify.app/privacy</loc><priority>0.2</priority></url>
+  <url><loc>https://joamorocco.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://joamorocco.com/kingdom-of-morocco</loc><priority>0.9</priority></url>
+  <url><loc>https://joamorocco.com/desert</loc><priority>0.9</priority></url>
+  <url><loc>https://joamorocco.com/book</loc><priority>0.8</priority></url>
+  <url><loc>https://joamorocco.com/about</loc><priority>0.6</priority></url>
+  <url><loc>https://joamorocco.com/contact</loc><priority>0.6</priority></url>
+  <url><loc>https://joamorocco.com/find-booking</loc><priority>0.3</priority></url>
+  <url><loc>https://joamorocco.com/terms</loc><priority>0.2</priority></url>
+  <url><loc>https://joamorocco.com/privacy</loc><priority>0.2</priority></url>
 </urlset>
