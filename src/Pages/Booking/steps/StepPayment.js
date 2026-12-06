@@ -92,7 +92,10 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 				contact: { name: c.name.trim(), email: c.email.trim(), phone: c.phone.trim() },
 				payment: res.payment,
 			};
-			sendConfirmationEmail(enriched).then((sent) => {
+			// the server sends it from contact@joamorocco.com once set up;
+			// until then EmailJS sends it from the browser
+			if (res.emailedByServer) toast.success("Confirmation email sent.");
+			else sendConfirmationEmail(enriched).then((sent) => {
 				if (sent) toast.success("Confirmation email sent.");
 			});
 			onConfirmed({ ...res, booking: enriched });

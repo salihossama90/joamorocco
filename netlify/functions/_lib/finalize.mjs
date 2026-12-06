@@ -8,6 +8,7 @@ import { isValidTour, tourDays } from "../../../shared/tourMeta.mjs";
 import { validateParty, computeQuote } from "../../../shared/pricing.mjs";
 import { endDateFor, isValidYMD } from "../../../shared/dates.mjs";
 import { balanceDueDate } from "../../../shared/payments.mjs";
+import { sendBookingEmail } from "./mail.mjs";
 
 export class PaymentError extends Error {
   constructor(status, message, extra = {}) {
@@ -121,6 +122,13 @@ export async function finalizeBooking(db, pi, { specialRequests } = {}) {
             (booking_id, amount_cents, method, status, provider, provider_ref, card_last4, kind)
           VALUES (?, ?, 'card', 'paid', 'stripe', ?, ?, ?)`,
     args: [bookingId, pi.amount_received, pi.id, cardLast4(pi), m.kind === "full" ? "full" : "deposit"],
+  });
+
+  // Only the path that recorded the booking gets here, so it's emailed once.
+  await sendBookingEmail({
+    name: m.name, email: m.email, reference, tour, startDate, endDate,
+    adults, children, toddlers, totalCents: quote.totalCents,
+    paidCents: pi.amount_received, balanceDueDate: balanceDueDate(startDate),
   });
 
   const res = await db.execute({ sql: `SELECT * FROM bookings WHERE id = ?`, args: [bookingId] });
