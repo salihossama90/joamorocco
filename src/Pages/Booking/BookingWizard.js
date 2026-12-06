@@ -9,7 +9,7 @@ import StepTour from "./steps/StepTour";
 import StepDate from "./steps/StepDate";
 import StepGuests from "./steps/StepGuests";
 import StepRequests from "./steps/StepRequests";
-import StepPayment from "./steps/StepPayment";
+import StepPayment, { testCode } from "./steps/StepPayment";
 import StepConfirmation from "./steps/StepConfirmation";
 
 import "./Booking.css";
@@ -49,6 +49,9 @@ export default function BookingWizard() {
 	const [step, setStep] = useState(1);
 	const [maxReached, setMaxReached] = useState(1);
 	const [result, setResult] = useState(null);
+
+	// Remember the owner's ?test= code before the address changes
+	useEffect(() => { testCode(); }, []);
 
 	// Preselect tour from ?tour= and jump to date step.
 	useEffect(() => {

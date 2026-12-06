@@ -6,7 +6,7 @@ const API = "https://api.stripe.com/v1";
 
 export function stripeConfigured() {
   const key = process.env.STRIPE_SECRET_KEY || "";
-  return /^sk_(test|live)_/.test(key);
+  return /^(sk|rk)_(test|live)_/.test(key); // rk_: a restricted key
 }
 
 // Stripe's form encoding: nested objects as a[b]=c, arrays as a[0]=c.

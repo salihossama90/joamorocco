@@ -9,6 +9,18 @@ import { sendConfirmationEmail } from "../../../lib/sendConfirmationEmail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// The owner's $1 test code from /book?test=…, kept for the visit
+// (the server only honours it while TEST_PAY_CODE is set in Netlify)
+export const testCode = () => {
+	try {
+		const fromUrl = new URLSearchParams(window.location.search).get("test");
+		if (fromUrl) sessionStorage.setItem("joa-test", fromUrl);
+		return fromUrl || sessionStorage.getItem("joa-test") || undefined;
+	} catch {
+		return undefined;
+	}
+};
+
 // Contact details, then Stripe's secure form. The guest pays the 30% deposit
 // (or the full price when the trip is within 45 days); the server prices it,
 // and the booking is recorded only once Stripe confirms the payment.
@@ -54,6 +66,7 @@ export default function StepPayment({ data, update, back, onConfirmed, quote }) 
 				toddlers: data.toddlers,
 				specialRequests,
 				contact: { name: c.name.trim(), email: c.email.trim(), phone: c.phone.trim() },
+				testCode: testCode(),
 			});
 			setIntent(res);
 		} catch (err) {

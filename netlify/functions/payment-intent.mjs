@@ -56,6 +56,11 @@ async function bookingIntent(db, body) {
   const quote = computeQuote(tour, adults, children, toddlers);
   // the guest may pay in full instead of the deposit
   const due = body.payInFull ? { cents: quote.totalCents, kind: "full" } : dueAtBooking(quote.totalCents, startDate);
+  // Owner's live test: while TEST_PAY_CODE is set in Netlify, a booking
+  // started from /book?test=<that code> charges $1 instead (remove the
+  // variable to switch this off).
+  const testPay = !!process.env.TEST_PAY_CODE && body.testCode === process.env.TEST_PAY_CODE;
+  if (testPay) due.cents = 100;
   const requests = (body.specialRequests || "").toString().trim();
 
   const pi = await createPaymentIntent({
@@ -63,7 +68,7 @@ async function bookingIntent(db, body) {
     currency: "usd",
     automatic_payment_methods: METHODS,
     receipt_email: email,
-    description: `${tourName(tour)}, starting ${startDate} — ${due.kind === "full" ? "payment in full" : "30% deposit"}`,
+    description: `${testPay ? "[$1 TEST] " : ""}${tourName(tour)}, starting ${startDate} — ${due.kind === "full" ? "payment in full" : "30% deposit"}`,
     metadata: {
       purpose: "booking",
       tour,
