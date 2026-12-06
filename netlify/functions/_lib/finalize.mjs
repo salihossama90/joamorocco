@@ -9,6 +9,7 @@ import { validateParty, computeQuote } from "../../../shared/pricing.mjs";
 import { endDateFor, isValidYMD } from "../../../shared/dates.mjs";
 import { balanceDueDate } from "../../../shared/payments.mjs";
 import { sendBookingEmail } from "./mail.mjs";
+import { notifyBalancePaid, notifyGuestsAdded } from "./notify.mjs";
 
 export class PaymentError extends Error {
   constructor(status, message, extra = {}) {
@@ -177,6 +178,7 @@ export async function finalizeExtra(db, pi) {
     });
   }
 
+  let recorded = true;
   try {
     await db.execute({
       sql: `INSERT INTO transactions
@@ -186,7 +188,18 @@ export async function finalizeExtra(db, pi) {
     });
   } catch {
     // Unique provider_ref: the other path recorded it a moment ago.
+    recorded = false;
   }
-  const fresh = await db.execute({ sql: `SELECT * FROM bookings WHERE id = ?`, args: [row.id] });
-  return fresh.rows[0];
+  const fresh = (await db.execute({ sql: `SELECT * FROM bookings WHERE id = ?`, args: [row.id] })).rows[0];
+
+  // The receipt, from the path that recorded the payment
+  if (recorded) {
+    try {
+      if (m.purpose === "add_seats") await notifyGuestsAdded(db, row, fresh, pi);
+      else await notifyBalancePaid(db, fresh, pi, cardLast4(pi));
+    } catch (err) {
+      console.error("receipt email failed", row.reference, err?.message);
+    }
+  }
+  return fresh;
 }

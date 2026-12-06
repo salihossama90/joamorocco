@@ -12,6 +12,8 @@ import KingdomPage from "./Pages/Kingdom/Kingdom";
 import DesertPage from "./Pages/Desert/DesertPage";
 import BookingWizard from "./Pages/Booking/BookingWizard";
 import FindBookingPage from "./Pages/Account/FindBookingPage";
+import ReviewPage from "./Pages/Account/ReviewPage";
+import AdminPage from "./Pages/Account/AdminPage";
 import LegalPage from "./Pages/Legal/LegalPage";
 
 const router = createBrowserRouter([
@@ -29,6 +31,8 @@ const router = createBrowserRouter([
 
 			{ path: "book", element: <BookingWizard /> },
 			{ path: "find-booking", element: <FindBookingPage /> },
+			{ path: "review", element: <ReviewPage /> },
+			{ path: "admin", element: <AdminPage /> },
 			{ path: "terms", element: <LegalPage doc="terms" /> },
 			{ path: "privacy", element: <LegalPage doc="privacy" /> },
 

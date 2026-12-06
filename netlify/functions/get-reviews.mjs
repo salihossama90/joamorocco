@@ -1,5 +1,6 @@
 import { getDb } from "./_lib/db.mjs";
 import { json, error } from "./_lib/respond.mjs";
+import { ensureSchema } from "./_lib/schema.mjs";
 import { isValidTour } from "../../shared/tourMeta.mjs";
 
 export const handler = async (event) => {
@@ -7,9 +8,10 @@ export const handler = async (event) => {
   if (!isValidTour(tour)) return error(400, "Invalid tour");
 
   const db = await getDb();
+  await ensureSchema(db);
   const res = await db.execute({
     sql: `SELECT name, stars, review, created_at
-            FROM reviews WHERE tour_key = ?
+            FROM reviews WHERE tour_key = ? AND hidden_at IS NULL
            ORDER BY created_at DESC LIMIT 100`,
     args: [tour],
   });

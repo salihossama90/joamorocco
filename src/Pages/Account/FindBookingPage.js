@@ -1,10 +1,13 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api } from "../../lib/api";
 import TripCard from "./TripCard";
 import "./Account.css";
 
 export default function FindBookingPage() {
-	const [reference, setReference] = useState("");
+	// the buttons in JOA's emails link here with ?ref= filled in
+	const [params] = useSearchParams();
+	const [reference, setReference] = useState(() => (params.get("ref") || "").toUpperCase().slice(0, 20));
 	const [email, setEmail] = useState("");
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");

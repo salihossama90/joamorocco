@@ -22,6 +22,8 @@ const TITLES = {
 	"/about": "About Us | JOA Morocco",
 	"/contact": "Contact | JOA Morocco",
 	"/find-booking": "Find Your Booking | JOA Morocco",
+	"/review": "Review Your Trip | JOA Morocco",
+	"/admin": "Reviews · Admin | JOA Morocco",
 	"/terms": "Terms & Conditions | JOA Morocco",
 	"/privacy": "Privacy Policy | JOA Morocco",
 };

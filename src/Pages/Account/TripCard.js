@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { prettyDate } from "@shared/dates.mjs";
+import { prettyDate, todayYMD } from "@shared/dates.mjs";
 import { centsToUSD, computeQuote } from "@shared/pricing.mjs";
 import { MAX_TRAVELERS } from "@shared/tourMeta.mjs";
 import { getTour } from "../../data/tours";
@@ -10,12 +10,13 @@ import { balanceIsDue, depositCents } from "@shared/payments.mjs";
 
 async function downloadPdf(booking) {
 	const { downloadBookingPdf } = await import("../../lib/generatePdf");
-	downloadBookingPdf(booking);
+	await downloadBookingPdf(booking);
 }
 
 // `auth` is { email }: the booking email the guest looked the trip up with.
 export default function TripCard({ booking, onChanged, auth }) {
 	const tour = getTour(booking.tourKey);
+	const toast = useToast();
 	const [open, setOpen] = useState(false);
 	const [modal, setModal] = useState(null); // 'seats' | 'balance' | 'review' | null
 	const pay = booking.payment;
@@ -66,11 +67,11 @@ export default function TripCard({ booking, onChanged, auth }) {
 								Pay balance · {centsToUSD(pay.balanceCents)}
 							</button>
 						)}
-						<button className="btn-ghost sm" onClick={() => downloadPdf(booking)}>Download PDF</button>
+						<button className="btn-ghost sm" onClick={() => downloadPdf(booking).catch(() => toast.error("Could not generate the PDF. Please try again."))}>Download PDF</button>
 						{booking.status !== "cancelled" && (
 							<button className="btn-ghost sm" onClick={() => setModal("seats")}>Add seats</button>
 						)}
-						{!booking.hasReview && (
+						{!booking.hasReview && booking.status !== "cancelled" && booking.startDate <= todayYMD() && (
 							<button className="btn-primary sm" onClick={() => setModal("review")}>Leave a review</button>
 						)}
 						{booking.hasReview && <span className="trip-reviewed">✓ Reviewed</span>}

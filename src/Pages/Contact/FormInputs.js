@@ -1,14 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import emailjs from "emailjs-com";
 import { useToast } from "../../Components/Toast/ToastProvider";
-
-const SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_CONTACT;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-const configured = (v) => v && !/^YOUR/i.test(v);
-const emailReady = configured(SERVICE) && configured(TEMPLATE) && configured(PUBLIC_KEY);
+import { sendContact } from "../../lib/sendContact";
 
 const CONSULT = "Free consultation";
 const ABOUT = [CONSULT, "Ask a question", "Other"];
@@ -47,7 +40,7 @@ const SLOTS = Array.from({ length: 18 }, (_, i) => {
 });
 const labelOf = (list, value) => list.find((o) => o.value === value)?.label || value;
 
-const EMPTY = { name: "", email: "", about: "Ask a question", day: "", time: "", method: "", phone: "", message: "" };
+const EMPTY = { name: "", email: "", about: "Ask a question", day: "", time: "", method: "", phone: "", message: "", website: "" };
 
 const FormInputs = () => {
 	const toast = useToast();
@@ -81,33 +74,24 @@ const FormInputs = () => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		if (!emailReady) {
-			toast.error("Messaging isn't configured yet. Please email us directly at contact@joamorocco.com.");
-			return;
-		}
 		setBusy(true);
 		try {
-			// The template only knows name/email/subject/message, so the
-			// consultation details ride at the top of the message
 			const f = formData;
-			let { message } = f;
-			let subject = f.about;
-			if (isConsult) {
-				const when = `${labelOf(DAYS, f.day)}, ${labelOf(SLOTS, f.time)} (visitor's time zone: ${TIME_ZONE})`;
-				subject = `${CONSULT}: ${when}`;
-				message = [
-					`Requested call: ${when} [${f.day} ${f.time}]`,
-					`Meet by: ${f.method}`,
-					needsPhone(f.method) ? `Phone / WhatsApp: ${f.phone}` : `Meeting invite to: ${f.email}`,
-					"",
-					message,
-				].join("\n");
-			}
-			await emailjs.send(SERVICE, TEMPLATE, { name: f.name, email: f.email, subject, message }, PUBLIC_KEY);
-			toast.success("Message sent. We'll be in touch soon!");
+			const when = isConsult ? `${labelOf(DAYS, f.day)}, ${labelOf(SLOTS, f.time)} (${TIME_ZONE})` : "";
+			await sendContact({
+				name: f.name,
+				email: f.email,
+				subject: isConsult ? `${CONSULT}: ${when}` : f.about,
+				message: f.message,
+				when,
+				method: isConsult ? f.method : "",
+				phone: isConsult && needsPhone(f.method) ? f.phone : "",
+				website: f.website,
+			});
+			toast.success("Message sent. Check your inbox for our reply!");
 			setFormData(EMPTY);
-		} catch {
-			toast.error("Failed to send message. Please try again.");
+		} catch (err) {
+			toast.error(err.message || "Failed to send message. Please try again.");
 		} finally {
 			setBusy(false);
 		}
@@ -195,6 +179,10 @@ const FormInputs = () => {
 						placeholder="Dear JOA Morocco…" required rows={5}
 						value={formData.message} onChange={handleChange} />
 				</label>
+
+				{/* left empty by people; bots fill it in */}
+				<input type="text" name="website" value={formData.website} onChange={handleChange}
+					tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
 
 				<button type="submit" className="ds-btn ds-btn--block" disabled={busy}>
 					{busy ? "Sending…" : "Send message"}

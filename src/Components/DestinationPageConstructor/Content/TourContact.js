@@ -1,18 +1,11 @@
 import { useState } from "react";
-import emailjs from "emailjs-com";
 import { useToast } from "../../Toast/ToastProvider";
 import { getTour } from "../../../data/tours";
+import { sendContact } from "../../../lib/sendContact";
 
 // "Contact us" beside the booking box on converted tour pages: a short form
-// that sends through the same EmailJS template as the Contact page, with the
-// tour in the subject.
-const SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_CONTACT;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-const configured = (v) => v && !/^YOUR/i.test(v);
-const emailReady = configured(SERVICE) && configured(TEMPLATE) && configured(PUBLIC_KEY);
-
-const EMPTY = { name: "", email: "", message: "" };
+// that sends like the Contact page's, with the tour in the subject.
+const EMPTY = { name: "", email: "", message: "", website: "" };
 
 const TourContact = ({ tour }) => {
 	const toast = useToast();
@@ -24,22 +17,13 @@ const TourContact = ({ tour }) => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		if (!emailReady) {
-			toast.error("Messaging isn't configured yet. Please email us directly at contact@joamorocco.com.");
-			return;
-		}
 		setBusy(true);
 		try {
-			await emailjs.send(
-				SERVICE,
-				TEMPLATE,
-				{ name: form.name, email: form.email, subject: `Question about ${name}`, message: form.message },
-				PUBLIC_KEY
-			);
-			toast.success("Message sent. We'll be in touch soon!");
+			await sendContact({ ...form, subject: `Question about ${name}` });
+			toast.success("Message sent. Check your inbox for our reply!");
 			setForm(EMPTY);
-		} catch {
-			toast.error("Failed to send message. Please try again.");
+		} catch (err) {
+			toast.error(err.message || "Failed to send message. Please try again.");
 		} finally {
 			setBusy(false);
 		}
@@ -68,6 +52,9 @@ const TourContact = ({ tour }) => {
 					<textarea name="message" rows={5} placeholder="Your message" required
 						value={form.message} onChange={handleChange} />
 				</label>
+				{/* left empty by people; bots fill it in */}
+				<input type="text" name="website" value={form.website} onChange={handleChange}
+					tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
 				<button type="submit" className="tour-contact-btn" disabled={busy}>
 					{busy ? "Sending…" : "Send message"}
 				</button>

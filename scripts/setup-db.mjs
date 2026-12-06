@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@libsql/client";
+import { migrateExtras } from "../netlify/functions/_lib/schema.mjs";
 
 // ── Minimal .env loader (avoids depending on Node 20's loadEnvFile) ──
 function loadEnv() {
@@ -124,6 +125,8 @@ async function migrate(db) {
   await db.execute(
     `CREATE UNIQUE INDEX IF NOT EXISTS idx_transactions_provider_ref ON transactions(provider_ref) WHERE provider_ref IS NOT NULL`
   );
+  // Dec 2026: the email log and removable reviews (also applied on first use)
+  await migrateExtras(db);
 }
 
 async function main() {
@@ -133,7 +136,7 @@ async function main() {
     await db.execute(sql);
   }
   await migrate(db);
-  console.log("✓ Schema ready (users, bookings, transactions, reviews; Stripe columns).");
+  console.log("✓ Schema ready (users, bookings, transactions, reviews, email log; Stripe columns).");
 }
 
 main().catch((err) => {

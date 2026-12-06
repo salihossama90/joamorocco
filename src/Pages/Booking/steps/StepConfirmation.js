@@ -40,7 +40,7 @@ export default function StepConfirmation({ result, onStartOver }) {
 	const downloadPdf = async () => {
 		try {
 			const { downloadBookingPdf } = await import("../../../lib/generatePdf");
-			downloadBookingPdf(booking);
+			await downloadBookingPdf(booking);
 		} catch {
 			toast.error("Could not generate the PDF. Please try again.");
 		}

@@ -73,3 +73,30 @@ export function makeReference() {
   const block = (o) => pick(o) + pick(o + 1) + pick(o + 2) + pick(o + 3);
   return `JOA-${block(0)}-${block(4)}`;
 }
+
+// The review link in the after-trip email: the reference plus a keyed
+// signature, so the guest can review without typing their code and email,
+// and nobody can make a link for a booking that isn't theirs.
+const reviewSig = (reference) =>
+  crypto.createHmac("sha256", sessionSecret()).update(`review:${reference}`).digest("base64url").slice(0, 22);
+
+export function reviewToken(reference) {
+  return `${reference}.${reviewSig(reference)}`;
+}
+
+// The reference a review token was made for, or null.
+export function readReviewToken(token) {
+  const [reference, sig] = String(token || "").split(".");
+  if (!reference || !sig) return null;
+  const want = Buffer.from(reviewSig(reference));
+  const got = Buffer.from(sig);
+  return want.length === got.length && crypto.timingSafeEqual(want, got) ? reference : null;
+}
+
+// Constant-time comparison for the admin password.
+export function sameSecret(given, expected) {
+  if (!given || !expected) return false;
+  const a = crypto.createHash("sha256").update(String(given)).digest();
+  const b = crypto.createHash("sha256").update(String(expected)).digest();
+  return crypto.timingSafeEqual(a, b);
+}

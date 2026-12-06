@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /review
 
 Sitemap: https://joamorocco.com/sitemap.xml

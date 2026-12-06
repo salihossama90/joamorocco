@@ -10,6 +10,7 @@ import { json, error, requireMethod, parseBody } from "./_lib/respond.mjs";
 import { createPaymentIntent, stripeConfigured } from "./_lib/stripe.mjs";
 import { findOwnedBooking, serializeBooking } from "./_lib/bookings.mjs";
 import { paidCents, paymentSummary } from "./_lib/finalize.mjs";
+import { notifyGuestsAdded } from "./_lib/notify.mjs";
 import { isValidTour, tourDays, TOUR_META } from "../../shared/tourMeta.mjs";
 import { validateParty, computeQuote } from "../../shared/pricing.mjs";
 import { endDateFor, minBookableDate, isValidYMD } from "../../shared/dates.mjs";
@@ -144,6 +145,7 @@ async function addSeatsIntent(db, event, body) {
       args: [adults, children, toddlers, quote.totalCents, JSON.stringify(quote), row.id],
     });
     const updated = { ...row, adults, children, toddlers, total_cents: quote.totalCents, price_breakdown: JSON.stringify(quote) };
+    await notifyGuestsAdded(db, row, updated, null).catch(() => {});
     return json(200, { applied: true, booking: serializeBooking(updated), payment: await paymentSummary(db, updated) });
   }
 

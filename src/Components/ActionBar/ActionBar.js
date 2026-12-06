@@ -15,7 +15,7 @@ import "./ActionBar.css";
 const PHONE = "+16146017897";
 const WHATSAPP_TEXT = "Hi JOA Morocco! I have a question about your tours.";
 
-const HIDE_ON = ["/book", "/find-booking"];
+const HIDE_ON = ["/book", "/find-booking", "/review", "/admin"];
 
 export default function ActionBar() {
 	const { pathname } = useLocation();

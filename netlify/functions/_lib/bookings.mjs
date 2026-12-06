@@ -1,6 +1,6 @@
 // Shared booking helpers: ownership resolution (reference + booking email)
 // and safe serialization for API responses.
-import { decrypt, hmacEmail } from "./crypto.mjs";
+import { decrypt, hmacEmail, readReviewToken } from "./crypto.mjs";
 
 // Find a booking the caller is allowed to act on: they must present the
 // correct reference + the email it was booked with. `_event` is unused since
@@ -24,6 +24,17 @@ export async function findOwnedBooking(db, _event, body = {}) {
   }
 
   return null;
+}
+
+// The booking a review is for: from the signed link in the after-trip email
+// (`token`), or the reference + booking email typed into Find booking.
+export async function reviewableBooking(db, event, body) {
+  const fromLink = readReviewToken(body.token);
+  if (fromLink) {
+    const res = await db.execute({ sql: `SELECT * FROM bookings WHERE reference = ? LIMIT 1`, args: [fromLink] });
+    return res.rows[0] || null;
+  }
+  return findOwnedBooking(db, event, body);
 }
 
 // Convert a DB row to the shape the client expects. `includeContact` decrypts
