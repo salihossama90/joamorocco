@@ -11,10 +11,10 @@ import "./SocialMediaIcons.css";
 
 // Links point at each platform's home until JOA's own profiles exist.
 const NETWORKS = [
-	{ name: "Facebook", link: "https://www.facebook.com/", icon: faFacebook },
-	{ name: "Instagram", link: "https://www.instagram.com/", icon: faInstagram },
-	{ name: "TikTok", link: "https://www.tiktok.com/", icon: faTiktok },
-	{ name: "YouTube", link: "https://www.youtube.com/", icon: faYoutube },
+	{ name: "Facebook", link: "https://www.facebook.com/joamorocco", icon: faFacebook },
+	{ name: "Instagram", link: "https://www.instagram.com/joamorocco", icon: faInstagram },
+	{ name: "TikTok", link: "https://www.tiktok.com/@joamorocco", icon: faTiktok },
+	{ name: "YouTube", link: "https://www.youtube.com/@joamorocco", icon: faYoutube },
 	// the same number as the Book now bar's WhatsApp chat
 	{ name: "WhatsApp", link: "https://wa.me/16146017897", icon: faWhatsapp },
 ];

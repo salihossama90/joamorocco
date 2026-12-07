@@ -30,10 +30,10 @@ const SITE_URL = "https://joamorocco.com";
 const PHONE = "+1 614 601 7897";
 const EMAIL = "contact@joamorocco.com";
 const SOCIAL = [
-	["facebook", "https://www.facebook.com/"],
-	["instagram", "https://www.instagram.com/"],
-	["tiktok", "https://www.tiktok.com/"],
-	["youtube", "https://www.youtube.com/"],
+	["facebook", "https://www.facebook.com/joamorocco"],
+	["instagram", "https://www.instagram.com/joamorocco"],
+	["tiktok", "https://www.tiktok.com/@joamorocco"],
+	["youtube", "https://www.youtube.com/@joamorocco"],
 	["whatsapp", "https://wa.me/16146017897"],
 ];
 

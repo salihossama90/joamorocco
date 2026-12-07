@@ -108,14 +108,13 @@ const SIGNOFF = `
 		<p style="margin:2px 0 0;font-size:13px;font-style:italic;color:#7a7a7a;">The best of Morocco — experienced the way it was meant to be</p>
 	</td></tr>`;
 
-// Same order and links as the site's icons (SocialMediaIcons.js). The
-// Facebook, Instagram, TikTok and YouTube links are placeholders until the
-// pages exist: update them here and there together.
+// Same order and links as the site's icons (SocialMediaIcons.js) and the
+// itinerary PDF (src/lib/generatePdf.js): change all three together.
 const SOCIAL = [
-  ["facebook", "Facebook", "https://www.facebook.com/"],
-  ["instagram", "Instagram", "https://www.instagram.com/"],
-  ["tiktok", "TikTok", "https://www.tiktok.com/"],
-  ["youtube", "YouTube", "https://www.youtube.com/"],
+  ["facebook", "Facebook", "https://www.facebook.com/joamorocco"],
+  ["instagram", "Instagram", "https://www.instagram.com/joamorocco"],
+  ["tiktok", "TikTok", "https://www.tiktok.com/@joamorocco"],
+  ["youtube", "YouTube", "https://www.youtube.com/@joamorocco"],
   ["whatsapp", "WhatsApp", WHATSAPP],
 ];
 const ICONS = `${SITE}/assets/email/icons`;
